@@ -1,0 +1,40 @@
+{
+  "visible": true,
+  "name": "Buzo personalizado",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Buzos y camperas",
+  "price": 46900,
+  "illustration": "hoodie",
+  "featured": false,
+  "isNew": false,
+  "description": "Buzo canguro con capucha y tu diseño. Para el frío, con todo el estilo.",
+  "details": [
+    "Frisa",
+    "Estampa frente y/o espalda",
+    "Prueba de diseño sin cargo"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Negro",
+    "Blanco",
+    "Gris",
+    "Marrón"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 120
+}

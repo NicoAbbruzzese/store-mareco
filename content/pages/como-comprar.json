@@ -1,0 +1,60 @@
+{
+  "title": "Cómo comprar",
+  "text": "Elegís en la web, coordinamos por WhatsApp y te llega listo para usar.",
+  "steps": [
+    {
+      "title": "Elegí tus productos",
+      "text": "Navegá por categorías o buscá lo que necesitás."
+    },
+    {
+      "title": "Personalizalo",
+      "text": "Elegí talle, color y contanos tu diseño. La imagen la mandás por WhatsApp."
+    },
+    {
+      "title": "Agregalo al carrito",
+      "text": "Sumá todo lo que quieras. Los precios por cantidad se aplican solos."
+    },
+    {
+      "title": "Elegí envío y pago",
+      "text": "Retiro gratis, moto o correo. {descuento}% OFF con transferencia."
+    },
+    {
+      "title": "Confirmá por WhatsApp",
+      "text": "Te enviamos los datos de pago y la prueba de diseño."
+    }
+  ],
+  "payTitle": "Pagás como te quede cómodo",
+  "payText": "Los pagos con tarjeta se hacen en Mercado Pago. En esta web nunca te pedimos los datos de tu tarjeta.",
+  "faqTitle": "Preguntas frecuentes",
+  "faqText": "Si te queda otra duda, escribinos y lo vemos.",
+  "faqs": [
+    {
+      "question": "¿Cuánto tarda un pedido personalizado?",
+      "answer": "Entre {produccion} desde que aprobás el diseño y se acredita el pago. Para fechas especiales (cumpleaños, Navidad, egresados) avisanos con tiempo."
+    },
+    {
+      "question": "¿Qué medios de pago aceptan?",
+      "answer": "Mercado Pago, tarjetas de crédito (hasta {cuotas} cuotas sin interés) y débito, MODO, Cuenta DNI, transferencia o depósito ({descuento}% OFF), Rapipago, Pago Fácil, efectivo al retirar y PayPal para compras desde el exterior."
+    },
+    {
+      "question": "¿Hacen envíos?",
+      "answer": "Sí, a todo el país por Correo Argentino y Andreani. En Zona Norte del GBA tenemos moto mensajería y también podés retirar sin cargo en {lugar}. {envio_gratis}"
+    },
+    {
+      "question": "¿Venden por mayor?",
+      "answer": "Sí. Stickers, bolsas de lienzo y friselina, remeras para equipos, souvenirs y DTF tienen precio por cantidad. Para pedidos grandes pedinos cotización."
+    },
+    {
+      "question": "¿Puedo mandar mi propio diseño?",
+      "answer": "Claro. Mandanos la imagen en la mejor calidad posible por WhatsApp o email. Si no tenés diseño, lo armamos con vos."
+    },
+    {
+      "question": "¿Tienen cambios?",
+      "answer": "Los productos personalizados se hacen a pedido, por eso no tienen cambio salvo falla. Si un producto llega con falla, lo solucionamos."
+    },
+    {
+      "question": "¿Cómo me arrepiento de una compra?",
+      "answer": "Para productos no personalizados tenés 10 días corridos desde que lo recibís. Usá el Botón de arrepentimiento al pie de la página."
+    }
+  ]
+}

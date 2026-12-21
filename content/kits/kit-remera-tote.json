@@ -1,0 +1,46 @@
+{
+  "visible": true,
+  "name": "Kit remera + tote",
+  "parts": [
+    {
+      "product": "content/products/remera-tu-diseno.json",
+      "quantity": 1
+    },
+    {
+      "product": "content/products/tote-personalizada.json",
+      "quantity": 1
+    }
+  ],
+  "photos": [
+    "assets/img/personalizados/remera-blanca-lisa.webp",
+    "assets/img/bolsas/tote-salchicha.webp"
+  ],
+  "description": "El mismo diseño en la remera y en la tote, o uno para cada una. Para regalar o para regalarte.",
+  "details": [
+    "1 remera con tu diseño",
+    "1 tote bag de lienzo personalizada",
+    "Te mandamos una prueba antes de producir"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Blanco",
+    "Negro"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 360
+}

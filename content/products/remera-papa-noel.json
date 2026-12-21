@@ -1,0 +1,35 @@
+{
+  "visible": true,
+  "name": "Remera \"Papá Noel\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 18900,
+  "photo": "assets/img/urbana/remeras-navidad.webp",
+  "featured": false,
+  "isNew": false,
+  "description": "Remeras navideñas para toda la familia, de talle 2 a XXL.",
+  "details": [
+    "Talles niños y adultos",
+    "Estampa full color",
+    "Combo familia: consultá precio por cantidad"
+  ],
+  "sizes": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+  ],
+  "colors": [
+    "Blanco"
+  ],
+  "order": 60
+}

@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "name": "Delantal parrillero personalizado",
+  "category": "content/categories/sublimacion.json",
+  "type": "Delantales",
+  "price": 29900,
+  "photo": "assets/img/accesorios/delantal-parrillero.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "\"El mejor delantal lo tengo yo\". Delantal para el asador con tu nombre, tu número y tus colores.",
+  "details": [
+    "Tela gruesa resistente",
+    "Estampa full color",
+    "Regalo ideal para el asador"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Nombre, número o diseño",
+      "placeholder": "Ej: \"Don del Gallinero 14\", colores celeste y blanco",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 280
+}

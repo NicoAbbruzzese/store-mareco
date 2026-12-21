@@ -74,7 +74,7 @@
     correo:    { label: 'Correo Argentino', html: '<b>Correo</b><b>Argentino</b>', cls: 'correo' },
     andreani:  { label: 'Andreani', html: '<b>andreani</b>', cls: 'andreani' },
     moto:      { label: 'Moto mensajería', html: ICONS.moto + '<b>Moto</b>', cls: 'neutral' },
-    retiro:    { label: 'Retiro en Don Torcuato', html: ICONS.pin + '<b>Retiro</b>', cls: 'neutral' },
+    retiro:    { label: 'Retiro en persona', html: ICONS.pin + '<b>Retiro</b>', cls: 'neutral' },
   };
   const payBadge = (id) => {
     const p = PAY[id]; if (!p) return '';

@@ -1,0 +1,28 @@
+{
+  "visible": true,
+  "name": "Plancha de stickers futboleros",
+  "category": "content/categories/stickers.json",
+  "type": "Planchas",
+  "price": 6900,
+  "photo": "assets/img/stickers/plancha-futbol.webp",
+  "photoHover": "assets/img/stickers/plancha-casla.webp",
+  "featured": false,
+  "isNew": false,
+  "description": "Plancha de stickers de tu club: escudos, frases e ídolos. Tenemos de casi todos los equipos.",
+  "details": [
+    "Plancha A4 troquelada",
+    "Vinilo resistente",
+    "Consultá por tu club"
+  ],
+  "customFields": [
+    {
+      "id": "club",
+      "label": "Club",
+      "placeholder": "Ej: San Lorenzo, River, Racing, Tigre…",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 40
+    }
+  ],
+  "order": 190
+}

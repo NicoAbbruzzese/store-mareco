@@ -1,0 +1,16 @@
+{
+  "visible": true,
+  "name": "Etiquetas colgantes para prendas",
+  "category": "content/categories/papeleria.json",
+  "type": "Etiquetas",
+  "illustration": "etiqueta",
+  "featured": false,
+  "isNew": false,
+  "description": "Etiquetas de papel para colgar en tus prendas o cerrar tu packaging.",
+  "details": [
+    "Con tu logo",
+    "Forma y medida a elección",
+    "Precio según cantidad"
+  ],
+  "order": 350
+}

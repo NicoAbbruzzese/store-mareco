@@ -1,0 +1,30 @@
+{
+  "visible": true,
+  "name": "Remera \"Orgullo Argentino\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 26900,
+  "photo": "assets/img/urbana/remera-orgullo-argentino.webp",
+  "photoHover": "assets/img/disenos/orgullo-argentino.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "Alas celestes y blancas con el sol de mayo. Para llevar la camiseta todos los días.",
+  "details": [
+    "100% algodón",
+    "Estampa DTF full color",
+    "Ideal para regalar"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Blanco",
+    "Negro"
+  ],
+  "order": 20
+}

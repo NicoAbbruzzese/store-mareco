@@ -1,0 +1,43 @@
+{
+  "visible": true,
+  "name": "Etiquetas escolares textil",
+  "category": "content/categories/stickers.json",
+  "type": "Escolares",
+  "price": 14900,
+  "photo": "assets/img/stickers/escolares-textil.webp",
+  "featured": false,
+  "isNew": true,
+  "description": "Plancha de etiquetas con nombre para marcar guardapolvos, buzos y mochilas. Se planchan y no se despegan.",
+  "details": [
+    "Plancha completa con varios tamaños",
+    "Se aplican con plancha",
+    "Diseño temático a elección"
+  ],
+  "customFields": [
+    {
+      "id": "nombre",
+      "label": "Nombre y apellido",
+      "placeholder": "Ej: Rebeca Suárez",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 30
+    },
+    {
+      "id": "grado",
+      "label": "Grado / sala",
+      "placeholder": "Ej: 4°C",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 20
+    },
+    {
+      "id": "diseno",
+      "label": "Temática",
+      "placeholder": "Ej: River, unicornios, dinosaurios…",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 60
+    }
+  ],
+  "order": 170
+}

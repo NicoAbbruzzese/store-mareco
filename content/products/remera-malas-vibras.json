@@ -1,0 +1,31 @@
+{
+  "visible": true,
+  "name": "Remera \"Las malas vibras\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 26900,
+  "photo": "assets/img/urbana/remera-malas-vibras.webp",
+  "photoHover": "assets/img/disenos/malas-vibras.webp",
+  "stock": 3,
+  "featured": true,
+  "isNew": false,
+  "description": "Remera de algodón con la frase que es un estilo de vida: \"Las malas vibras no van con mi outfit\". Estampa en DTF de alta durabilidad.",
+  "details": [
+    "100% algodón peinado",
+    "Estampa DTF en la espalda",
+    "Calce regular / oversize a pedido"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Blanco",
+    "Negro"
+  ],
+  "order": 10
+}

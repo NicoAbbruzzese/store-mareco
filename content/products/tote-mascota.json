@@ -1,0 +1,28 @@
+{
+  "visible": true,
+  "name": "Tote bag con la foto de tu mascota",
+  "category": "content/categories/costura.json",
+  "type": "Tote bags",
+  "price": 17900,
+  "photo": "assets/img/bolsas/tote-gato.webp",
+  "photoHover": "assets/img/lifestyle/tote-mural.webp",
+  "featured": true,
+  "isNew": true,
+  "description": "Tu perro o tu gato, en grande, en una tote bag. Nos mandás la foto y nosotros hacemos la magia.",
+  "details": [
+    "Mandás la foto por WhatsApp",
+    "Recorte y retoque incluidos",
+    "Lienzo natural"
+  ],
+  "customFields": [
+    {
+      "id": "mascota",
+      "label": "Nombre de tu mascota (opcional)",
+      "placeholder": "Ej: Firulais",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 20
+    }
+  ],
+  "order": 220
+}

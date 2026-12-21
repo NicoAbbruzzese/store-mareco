@@ -1,0 +1,30 @@
+{
+  "visible": true,
+  "name": "Remera \"Mariposa Azul\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 27900,
+  "photo": "assets/img/urbana/remera-mariposa-azul.webp",
+  "photoHover": "assets/img/disenos/mariposa-azul.webp",
+  "stock": 2,
+  "featured": true,
+  "isNew": true,
+  "description": "Mariposa azul eléctrico sobre remera negra: el contraste que buscabas.",
+  "details": [
+    "Remera negra oversize",
+    "Estampa DTF full color",
+    "Colores vivos que no se lavan"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Negro"
+  ],
+  "order": 40
+}

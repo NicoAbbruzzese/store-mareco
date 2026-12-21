@@ -1,0 +1,16 @@
+{
+  "visible": true,
+  "name": "Bolso a medida",
+  "category": "content/categories/costura.json",
+  "type": "Bolsos",
+  "illustration": "bolso",
+  "featured": false,
+  "isNew": false,
+  "description": "Contanos medida, tela y diseño. Lo confeccionamos y lo estampamos en el taller.",
+  "details": [
+    "Medidas a elección",
+    "Con tu estampa o tu logo",
+    "Precio según modelo"
+  ],
+  "order": 330
+}

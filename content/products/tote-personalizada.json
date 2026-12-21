@@ -1,0 +1,27 @@
+{
+  "visible": true,
+  "name": "Tote bag de lienzo personalizada",
+  "category": "content/categories/costura.json",
+  "type": "Tote bags",
+  "price": 16900,
+  "photo": "assets/img/bolsas/tote-salchicha.webp",
+  "photoHover": "assets/img/bolsas/tote-pasto.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "Podés diseñarla y llevar cosas de señora como toda persona de bien. Tote de lienzo con tu foto, frase o diseño.",
+  "details": [
+    "Lienzo natural resistente",
+    "Estampa full color",
+    "Ideal para regalar"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 210
+}

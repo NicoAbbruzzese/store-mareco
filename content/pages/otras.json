@@ -1,0 +1,27 @@
+{
+  "shop": {
+    "text": "Todo lo que hacemos en el taller. Casi todo se puede personalizar.",
+    "searchChips": [
+      "Remeras",
+      "Tote bags",
+      "Stickers",
+      "Escolares",
+      "Delantal"
+    ],
+    "nudge": "¿No está lo que imaginás?"
+  },
+  "promos": {
+    "title": "Promos y combos",
+    "text": "Kits armados y precios que bajan cuando sumás unidades.",
+    "qtyTitle": "Precio por cantidad",
+    "qtyText": "Se aplica solo en el carrito. Para pedidos más grandes, escribinos."
+  },
+  "contact": {
+    "title": "Contacto",
+    "text": "Te respondemos por WhatsApp, email o Instagram. ¡Escribinos!"
+  },
+  "returns": [
+    "Los personalizados se hacen a pedido según tus indicaciones, por eso no tienen cambio salvo falla de fabricación.",
+    "Sin personalizar: tenés 10 días corridos desde que lo recibís para arrepentirte de la compra."
+  ]
+}

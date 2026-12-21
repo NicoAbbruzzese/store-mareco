@@ -1,0 +1,26 @@
+{
+  "visible": true,
+  "name": "Tatuajes temporales personalizados",
+  "category": "content/categories/stickers.json",
+  "type": "Tatuajes",
+  "price": 5900,
+  "illustration": "tattoo",
+  "featured": false,
+  "isNew": false,
+  "description": "Tatuajes temporales con tu diseño: para cumpleaños, eventos, despedidas y egresados.",
+  "details": [
+    "Plancha A5 con varios diseños",
+    "Duran varios días",
+    "Aptos para piel"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 200
+}

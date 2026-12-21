@@ -1,0 +1,41 @@
+{
+  "visible": true,
+  "name": "Bolsa de friselina personalizada",
+  "category": "content/categories/costura.json",
+  "type": "Bolsas",
+  "price": 1600,
+  "photo": "assets/img/bolsas/bolsa-friselina.webp",
+  "featured": false,
+  "isNew": false,
+  "description": "Bolsas de friselina con tu marca, ideales para locales, ferias y eventos. Por unidad y por mayor.",
+  "details": [
+    "Friselina resistente",
+    "Asas reforzadas",
+    "Precio por cantidad"
+  ],
+  "tiers": [
+    {
+      "min": 1,
+      "price": 1600
+    },
+    {
+      "min": 50,
+      "price": 1250
+    },
+    {
+      "min": 100,
+      "price": 990
+    }
+  ],
+  "unit": "c/u",
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 240
+}

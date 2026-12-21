@@ -1,0 +1,28 @@
+{
+  "visible": true,
+  "name": "Remera \"Coronados de gloria\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 27900,
+  "photo": "assets/img/deportiva/remera-coronados-gloria.webp",
+  "stock": 3,
+  "featured": false,
+  "isNew": false,
+  "description": "La frase del himno en lettering celeste, para alentar a la Selección donde sea.",
+  "details": [
+    "Remera negra oversize",
+    "Estampa DTF en la espalda"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Negro"
+  ],
+  "order": 80
+}

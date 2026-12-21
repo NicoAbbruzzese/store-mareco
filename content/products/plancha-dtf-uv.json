@@ -1,0 +1,16 @@
+{
+  "visible": true,
+  "name": "Plancha DTF UV con tus diseños",
+  "category": "content/categories/dtf-uv.json",
+  "type": "Planchas",
+  "illustration": "sheet",
+  "featured": false,
+  "isNew": false,
+  "description": "Armamos una plancha con todos tus diseños en DTF UV, lista para que los pegues donde quieras.",
+  "details": [
+    "Mandás los archivos por WhatsApp o mail",
+    "Relieve y colores plenos",
+    "Precio según medida"
+  ],
+  "order": 320
+}

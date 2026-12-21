@@ -1,0 +1,29 @@
+{
+  "visible": true,
+  "name": "Remera \"Mariposa Argentina\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 26900,
+  "photo": "assets/img/urbana/remera-mariposa-argentina.webp",
+  "featured": false,
+  "isNew": true,
+  "description": "Mariposa celeste y blanca con lettering \"Argentina\". Delicada, liviana y súper combinable.",
+  "details": [
+    "100% algodón",
+    "Estampa DTF",
+    "Tela suave al tacto"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Blanco",
+    "Negro"
+  ],
+  "order": 30
+}

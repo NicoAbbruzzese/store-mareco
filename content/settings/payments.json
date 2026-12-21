@@ -1,0 +1,145 @@
+{
+  "bank": {
+    "alias": "",
+    "cbu": "",
+    "titular": "",
+    "banco": "",
+    "cuit": ""
+  },
+  "mercadoPagoLink": "",
+  "paypalLink": "",
+  "methods": [
+    {
+      "id": "transferencia",
+      "enabled": true,
+      "label": "Transferencia o depósito bancario",
+      "desc": "Desde cualquier banco o billetera virtual (Ualá, Brubank, Naranja X, Personal Pay, Lemon…).",
+      "group": "Con descuento",
+      "transferDiscount": true,
+      "installments": false,
+      "pickupOnly": false,
+      "badges": [
+        "transfer",
+        "uala",
+        "naranja"
+      ]
+    },
+    {
+      "id": "efectivo-local",
+      "enabled": true,
+      "label": "Efectivo al retirar",
+      "desc": "Pagás en efectivo cuando retirás tu pedido en {lugar}.",
+      "group": "Con descuento",
+      "transferDiscount": true,
+      "installments": false,
+      "pickupOnly": true,
+      "badges": [
+        "cash"
+      ]
+    },
+    {
+      "id": "mercadopago",
+      "enabled": true,
+      "label": "Mercado Pago",
+      "desc": "Dinero en cuenta, tarjetas, Cuotas sin Tarjeta y efectivo. Pagás seguro en Mercado Pago.",
+      "group": "Mercado Pago",
+      "transferDiscount": false,
+      "installments": true,
+      "pickupOnly": false,
+      "badges": [
+        "mp"
+      ]
+    },
+    {
+      "id": "credito",
+      "enabled": true,
+      "label": "Tarjeta de crédito",
+      "desc": "Cuotas sin interés. Procesado de forma segura por Mercado Pago.",
+      "group": "Tarjetas",
+      "transferDiscount": false,
+      "installments": true,
+      "pickupOnly": false,
+      "badges": [
+        "visa",
+        "master",
+        "amex",
+        "naranja",
+        "cabal",
+        "diners",
+        "nativa",
+        "shopping",
+        "cencosud",
+        "argencard"
+      ]
+    },
+    {
+      "id": "debito",
+      "enabled": true,
+      "label": "Tarjeta de débito",
+      "desc": "Visa Débito, Mastercard Débito, Maestro y Cabal Débito.",
+      "group": "Tarjetas",
+      "transferDiscount": false,
+      "installments": false,
+      "pickupOnly": false,
+      "badges": [
+        "visadebito",
+        "master",
+        "maestro",
+        "cabal"
+      ]
+    },
+    {
+      "id": "modo",
+      "enabled": true,
+      "label": "MODO",
+      "desc": "Pagá con la app de tu banco escaneando el QR o con el link que te enviamos.",
+      "group": "Billeteras y QR",
+      "transferDiscount": false,
+      "installments": false,
+      "pickupOnly": false,
+      "badges": [
+        "modo"
+      ]
+    },
+    {
+      "id": "cuentadni",
+      "enabled": true,
+      "label": "Cuenta DNI",
+      "desc": "Pagá con Cuenta DNI del Banco Provincia escaneando nuestro QR.",
+      "group": "Billeteras y QR",
+      "transferDiscount": false,
+      "installments": false,
+      "pickupOnly": false,
+      "badges": [
+        "cuentadni"
+      ]
+    },
+    {
+      "id": "cupon",
+      "enabled": true,
+      "label": "Rapipago / Pago Fácil",
+      "desc": "Te enviamos un cupón de pago para abonar en efectivo en cualquier sucursal.",
+      "group": "Efectivo",
+      "transferDiscount": false,
+      "installments": false,
+      "pickupOnly": false,
+      "badges": [
+        "rapipago",
+        "pagofacil"
+      ]
+    },
+    {
+      "id": "paypal",
+      "enabled": true,
+      "label": "PayPal",
+      "desc": "Para compras desde fuera de Argentina. Te enviamos la solicitud de pago.",
+      "group": "Desde el exterior",
+      "transferDiscount": false,
+      "installments": false,
+      "pickupOnly": false,
+      "badges": [
+        "paypal"
+      ]
+    }
+  ]
+}
