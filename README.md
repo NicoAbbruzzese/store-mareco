@@ -1,111 +1,85 @@
-# Mareco · tienda online
+# Mareco · online store with a no-code admin panel
 
-Tienda online de **Mareco, estampados y costuras** (Don Torcuato): remeras, buzos,
-personalizados, stickers, bolsas, accesorios y papelería.
+[![Test and publish](https://github.com/NicoAbbruzzese/store-mareco/actions/workflows/deploy.yml/badge.svg)](https://github.com/NicoAbbruzzese/store-mareco/actions/workflows/deploy.yml)
+[![Edit with Pages CMS](https://pagescms.org/assets/edit-with-pages-cms.svg)](https://app.pagescms.org/github/NicoAbbruzzese/store-mareco)
 
-Es una web **estática**: HTML + CSS + JavaScript, sin servidor ni base de datos.
-Se puede subir tal cual a cualquier hosting estático.
+**English** · [Español](README.es.md)
 
-## Cómo verla
+Storefront for **Mareco**, a custom printing and sewing workshop in Don Torcuato, Argentina. Customers browse, customise and check out; the order reaches the owner on WhatsApp. The owner runs the whole shop from web forms, without touching code.
 
-- Desde esta carpeta: `python -m http.server 5517` y abrir http://localhost:5517, **o**
-- Arrastrar la carpeta a **Netlify Drop** (app.netlify.com/drop) y abrir el link que te da.
+![Home page](docs/img/home.jpg)
 
-## Qué hay en cada archivo
+## The problem
 
-| Archivo | Para qué sirve |
+The owner does not code, there is no budget for a server, and prices change often. The site had to be cheap to host, quick to load, and editable by her without breaking it.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Owner fills in a form<br/>Pages CMS] -->|commit| B[content/*.json]
+  B --> C[GitHub Actions<br/>npm run build]
+  C -->|clean data, resize photos| D[dist/]
+  D --> E[GitHub Pages]
+  E --> F[Customer orders] -->|WhatsApp| A
+```
+
+There is no database: content lives in Git, so every change has a history and can be undone.
+
+| Decision | Why |
 |---|---|
-| `js/config.js` | **Datos del negocio**: WhatsApp, email, Instagram, textos de la barra superior, descuentos, cuotas, envío gratis, datos bancarios, medios de pago y costos de envío. |
-| `js/products.js` | **Catálogo**: categorías y productos (nombre, precio, fotos, talles, colores, precios por cantidad, stock, descripción). |
-| `assets/img/` | Fotos (formato `.webp`). Para cambiar una foto, reemplazá el archivo manteniendo el nombre o cambiá la ruta en `products.js`. |
-| `css/styles.css` | Diseño. Los colores están arriba de todo: `--carbon`, `--grafito`, `--marfil`, `--violeta`, `--lavanda`. |
-| `js/logo.js` | El logo que se dibuja y anima en la portada y el pie. No hace falta tocarlo. |
-| `assets/img/brand/` | El logo en `.svg` (claro, oscuro y compacto), el ícono de la pestaña y la imagen que aparece al compartir el link. |
-| `js/app.js` | Funcionamiento de la tienda (carrito, checkout, páginas). Normalmente no hace falta tocarlo. |
+| One JSON file per product | The panel shows a searchable list with a "New product" button instead of one endless form. |
+| A build step instead of loading JSON in the browser | The page gets its data already checked and in a single file. |
+| The build repairs or skips bad content | A product without a category is left out and reported; the shop stays up. |
+| Numbers written once | Texts use tokens such as `{descuento}`. Changing the discount updates every page, and setting it to 0 removes the sentences that mention it. |
+| Photos handled by the build | Phone photos are rotated, resized and converted to WebP without metadata. Transparent cut-outs get a light or dark background depending on their brightness. |
+| Vanilla JavaScript | The storefront has no runtime dependencies. |
 
-## Antes de publicar: datos a completar
+## Features
 
-Todo lo que dice **`A COMPLETAR`** en `js/config.js` y `js/products.js` es un dato que
-tiene que confirmar el negocio:
+- Catalogue with search, filters, sizes, colours, formats, quantity pricing, stock and kits priced from their parts.
+- Live T-shirt preview with name and number.
+- Cart, checkout with shipping zones, nine payment methods and transfer discount.
+- Admin panel for products, kits, categories, promos, payments, shipping, logo, photos and page texts.
+- Keyboard navigation, reduced-motion support and responsive layout.
 
-1. **Datos bancarios** (`payments.bank`): alias, CBU/CVU, titular, banco.
-   Mientras sigan sin completar, la web **no muestra datos bancarios** al cliente:
-   le dice que se los pasan por WhatsApp.
-2. **Link de Mercado Pago** (`payments.mercadoPagoLink`): un link de pago o de cobro
-   de tu cuenta de Mercado Pago. Si está cargado, aparece el botón "Pagar con Mercado Pago".
-3. **PayPal** (`payments.paypalLink`): opcional.
-4. **Descuento por transferencia** (`transferDiscount`, hoy 15 %), **cuotas sin interés**
-   (`cuotasSinInteres`, hoy 3) y **envío gratis desde** (`freeShippingFrom`, hoy $150.000).
-5. **Costos de envío** (`shipping`) y **zona de moto** (`motoZone`, códigos postales).
-6. **Tiempo de producción** (`productionTime`) y **horarios** (`contact.hours`).
-   La barra de avisos de arriba está en `announcements`.
-7. **Precios**: los precios reales tomados del catálogo de Canva son los de stickers
-   ($1.000 / $800 / $650), DTF (A4 $15.000, plancha $45.000) y pack de cumpleaños
-   ($2.500 / $2.400 / $2.300). **Todos los demás precios son de referencia** y hay que
-   reemplazarlos por los reales en `js/products.js`.
+![Shop](docs/img/shop.jpg)
 
-8. **Descuento de los kits** (`kitDiscount`, hoy 0): el precio de cada kit es la suma de sus
-   productos. Con `0.10` pasan a costar 10 % menos y la web muestra el precio anterior tachado.
-9. **Productos "A cotizar"**: plancha DTF UV, bolso a medida, tarjetas y etiquetas de papel
-   no tienen precio cargado (`price: null`) y se consultan por WhatsApp.
-10. **Opiniones** (`reviews`): hay una sola, tomada de Instagram. Sumá más copiando el bloque.
+## Run it
 
-## Cómo funcionan las compras
+Needs Node.js 20 or newer.
 
-1. El cliente arma el carrito y completa el checkout (datos, envío y medio de pago).
-2. La web genera un **número de pedido** (ej. `MRC-261219-A1B2`) y una página de
-   confirmación con el botón **"Enviar pedido por WhatsApp"**, que abre WhatsApp con
-   todo el detalle (productos, talles, diseño, envío, total y datos del cliente).
-3. Por WhatsApp se confirma stock y diseño, y se le envía el link de pago de
-   Mercado Pago, el QR de MODO / Cuenta DNI, el cupón de Rapipago / Pago Fácil o
-   los datos para transferir.
+```bash
+npm install
+npm run dev    # builds and serves http://localhost:5517
+npm test       # content rules, panel forms and image processing
+```
 
-La web **nunca pide datos de tarjeta**: los pagos con tarjeta se hacen en Mercado Pago.
-Los pedidos quedan guardados solo en el navegador del cliente ("Mis pedidos"); el
-negocio los recibe por WhatsApp.
+## Project layout
 
-> Si más adelante querés cobro automático con tarjeta dentro de la web
-> (Mercado Pago Checkout Pro), hace falta un pequeño servidor que cree la
-> "preferencia de pago" con las credenciales de la cuenta. Las credenciales nunca
-> van en estos archivos.
+| Path | Contents |
+|---|---|
+| `content/` | Everything the owner edits: products, kits, categories, settings and page texts |
+| `.pages.yml` | Definition of the admin panel forms |
+| `scripts/` | Build: `lib/content.mjs` cleans the data, `lib/images.mjs` prepares the photos |
+| `js/app.js` | Storefront: routes, cart and checkout |
+| `css/styles.css` | Design |
+| `tests/` | Automated tests (`node --test`) |
+| `docs/` | Owner's guide: [English](docs/admin-guide.md) · [Español](docs/guia-del-panel.md) |
 
-## Agregar un producto
+Pages CMS deletes any key its form does not describe when it saves. `tests/panel.test.mjs` checks that every key in `content/` has a field, so adding data without its form fails the tests.
 
-Copiá un bloque de `js/products.js` y cambiá los datos. Campos útiles:
+## Set it up
 
-- `cat`: `dtf-textil`, `dtf-uv`, `stickers`, `sublimacion`, `costura`, `papeleria` o `combos`
-- `sub`: subcategoría (ej. `Remeras`); con ella se arman los filtros
-- `also`: otras categorías donde también aparece, ej. `['stickers']`
-- `price`: precio en pesos, sin puntos (ej. `26900`). Con `null` aparece "A cotizar"
-- `parts`: solo para kits, los `id` de los productos que lo forman
-- `img`, `img2`: rutas de las fotos
-- `sizes`, `colors`: talles y colores para elegir
-- `tiers`: precios por cantidad, ej. `[{ min: 1, price: 1000 }, { min: 21, price: 800 }]`
-- `minQty`: compra mínima
-- `top: true` → aparece en "Los más elegidos"; `isNew: true` → en "Novedades"
-- `stock: 2` → muestra "Quedan 2"
+1. **Publishing:** in *Settings → Pages*, choose **GitHub Actions** as the source. Then run the *Test and publish* workflow, or push to `main`.
+2. **Panel:** sign in to [app.pagescms.org](https://app.pagescms.org) with GitHub, install the app on this repository only, and open it on `main`.
+3. **Owner:** in *Collaborators*, invite her by email. She does not need a GitHub account.
 
-## Publicarla
+## Scope
 
-Cualquier hosting estático sirve, por ejemplo:
+- No card details are requested or stored. Card payments happen on Mercado Pago, using a link sent by WhatsApp.
+- Orders are not stored on a server: they stay in the customer's browser and in the WhatsApp message.
+- Stock is informative and does not go down by itself after a sale.
+- Colours, typography, layout and the legally required withdrawal page are changed in code.
 
-- **Netlify Drop** (app.netlify.com/drop): arrastrás la carpeta y listo.
-- **GitHub Pages**, **Vercel** o **Cloudflare Pages**.
-- El hosting de tu dominio (subís los archivos por FTP).
-
-La carpeta `logos/` tiene las propuestas anteriores. La web no la usa: no hace falta subirla.
-
-Cuando tengas el dominio, en `index.html` cambiá `og:image` por la dirección completa
-(ej. `https://tudominio.com/assets/img/brand/og-mareco.jpg`) para que se vea la imagen al
-compartir el link por WhatsApp.
-
-Si cambiás un archivo `.css` o `.js` ya publicado, subí el número `?v=` en `index.html`
-para que los clientes vean la versión nueva.
-
-Después se puede conectar un dominio propio (ej. `storemareco.com.ar`, se registra en NIC Argentina).
-
-## Fotos
-
-Las fotos son del Instagram y del catálogo de Canva de Store Mareco. Las ilustraciones
-de buzos, camperas, conjuntos, tatuajes y ropa de cama son dibujos provisorios hasta
-tener fotos propias de esos productos.
+Photos, logo and brand belong to Mareco. See the [changelog](CHANGELOG.md).
