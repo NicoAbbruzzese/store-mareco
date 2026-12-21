@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mareco · Estampados y costuras</title>
+  <meta name="description" content="Mareco, estampados y costuras: DTF textil, DTF UV, stickers, sublimación, costura y papelería con tu diseño. Taller en Don Torcuato, envíos a todo el país.">
+  <meta name="theme-color" content="#202124">
+  <meta property="og:title" content="Mareco · Estampados y costuras">
+  <meta property="og:description" content="Remeras, tote bags, stickers y todo lo que quieras personalizar. Don Torcuato, envíos a todo el país.">
+  <meta property="og:image" content="assets/img/brand/og-mareco.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/brand/icono.svg">
+  <link rel="alternate icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=15">
+</head>
+<body>
+  <a class="skip" href="#app">Saltar al contenido</a>
+
+  <div class="announce" id="announce" aria-label="Novedades"></div>
+
+  <header class="header is-cover" id="header">
+    <div class="header__in">
+      <nav class="header__nav" aria-label="Principal">
+        <button class="nlink" id="catsBtn" type="button" aria-expanded="false" aria-controls="mega">Categorías</button>
+        <a class="nlink" data-nav="/productos" href="#/productos">Tienda</a>
+        <a class="nlink" data-nav="/personalizados" href="#/personalizados">Personalizados</a>
+        <a class="nlink" data-nav="/promos" href="#/promos">Promos</a>
+      </nav>
+      <button class="ibtn header__burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><i data-icon="menu"></i></button>
+
+      <a class="header__logo" id="headerLogo" href="#/" aria-label="Mareco, ir al inicio"></a>
+
+      <div class="header__side">
+        <a class="nlink header__how" data-nav="/como-comprar" href="#/como-comprar">Cómo comprar</a>
+        <a class="nlink header__how" data-nav="/contacto" href="#/contacto">Contacto</a>
+        <button class="ibtn" id="searchToggle" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="searchPanel"><i data-icon="search"></i></button>
+        <a class="ibtn header__fav" href="#/favoritos" aria-label="Favoritos"><i data-icon="heart"></i><span class="count" id="favCount" hidden>0</span></a>
+        <button class="ibtn" id="cartBtn" type="button" aria-label="Abrir carrito" aria-controls="drawer"><i data-icon="bag"></i><span class="count" id="cartCount" hidden>0</span></button>
+      </div>
+    </div>
+
+    <div class="mega" id="mega"></div>
+
+    <div class="searchp" id="searchPanel">
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar productos">
+        <button class="ibtn" type="submit" aria-label="Buscar"><i data-icon="arrowRight"></i></button>
+      </form>
+      <div class="suggest" id="searchSuggest"></div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer" id="footer"></footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="drawer" role="dialog" aria-label="Carrito de compras" aria-hidden="true" tabindex="-1">
+    <div class="drawer__head">
+      <h2>Tu carrito <span id="drawerCount"></span></h2>
+      <button class="ibtn" data-close-drawer aria-label="Cerrar carrito"><i data-icon="close"></i></button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot" id="drawerFoot"></div>
+  </aside>
+
+  <aside class="mmenu" id="mobileMenu" role="dialog" aria-label="Menú" aria-hidden="true" tabindex="-1">
+    <div class="drawer__head">
+      <h2>Menú</h2>
+      <button class="ibtn" data-close-drawer aria-label="Cerrar menú"><i data-icon="close"></i></button>
+    </div>
+    <div class="mmenu__body" id="mobileMenuBody"></div>
+  </aside>
+
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><i data-icon="whatsapp"></i></a>
+
+  <div class="cookie" id="cookie" hidden>
+    <p>Guardamos tu carrito y tus favoritos en este navegador. No usamos cookies de publicidad.</p>
+    <button class="btn btn--sm btn--light" id="cookieOk">Entendido</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=15"></script>
+  <script src="js/products.js?v=15"></script>
+  <script src="js/icons.js?v=15"></script>
+  <script src="js/logo.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Mareco · 5 propuestas de logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Manrope:wght@500;600;700;800&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,700;0,900;1,500;1,700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0a08; --ink-2: #17110e; --choco: #1c130f; --choco-2: #251812; --choco-3: #311f17;
+    --red: #c33a2a; --red-4: #df5b43; --caramel: #d49a63; --cream: #f6ede3; --muted: #bfab9d;
+    --line: rgba(246, 237, 227, .1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--ink); color: var(--cream); font-family: Manrope, system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1280px, 100% - 48px); margin: 0 auto; }
+
+  .top { padding: 64px 0 40px; border-bottom: 1px dashed var(--line);
+    background: radial-gradient(70% 120% at 92% 0%, rgba(168, 39, 28, .38), transparent 62%); }
+  .kicker { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--caramel); font-weight: 800; }
+  h1 { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(46px, 6.4vw, 92px); line-height: .92; text-transform: uppercase; margin-top: 14px; }
+  h1 em { display: block; font-family: 'Mrs Saint Delafield', cursive; font-style: normal; text-transform: none; color: var(--red-4); font-size: .62em; line-height: .8; margin-bottom: .05em; }
+  .lead { max-width: 760px; color: var(--muted); margin-top: 18px; font-size: 17px; }
+  .lead b { color: var(--cream); }
+  .meta { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; align-items: center; }
+  .sw { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw span { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; }
+  .sw i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); }
+  .jump { display: flex; gap: 8px; flex-wrap: wrap; }
+  .jump a { color: var(--cream); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; background: var(--choco-2); border: 1px solid var(--line); }
+  .jump a:hover { background: var(--choco-3); }
+
+  .opt { padding: 64px 0; border-bottom: 1px dashed var(--line); }
+  .opt__head { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: center; margin-bottom: 26px; }
+  .num { grid-row: span 2; font-family: Anton, sans-serif; font-size: 84px; line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--red-4); }
+  .opt h2 { font-family: Anton, sans-serif; font-weight: 400; font-size: 42px; text-transform: uppercase; line-height: 1; letter-spacing: .01em; }
+  .opt h2 small { font-family: Manrope, sans-serif; font-size: 13px; letter-spacing: .22em; color: var(--caramel); font-weight: 800; margin-left: 12px; vertical-align: middle; }
+  .opt__desc { color: var(--muted); max-width: 820px; margin-top: 6px; }
+  .opt__desc b { color: var(--cream); font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .tile { position: relative; margin: 0; border-radius: 22px; overflow: hidden; display: grid; place-items: center; padding: 34px 28px 40px; min-height: 230px; border: 1px solid var(--line); }
+  .tile > svg { width: 100%; height: auto; display: block; }
+  .tile--hero { grid-column: span 2; grid-row: span 2; min-height: 500px; padding: 36px;
+    background: radial-gradient(90% 85% at 72% 18%, #3b1a12 0%, #1c130f 46%, #0d0a08 100%); }
+  .tile--hero > svg { max-width: 600px; }
+  .tile--cream { grid-column: span 2; background: var(--cream); }
+  .tile--cream > svg { max-width: 420px; }
+  .tile--white { background: #fff; }
+  .tile--black { background: #000; }
+  .tile--white > svg, .tile--black > svg { max-width: 250px; }
+  .tile--square > svg { max-width: 300px; }
+  .tile--hero.tile--square > svg { max-width: 420px; }
+  .tile--white.tile--square > svg, .tile--black.tile--square > svg { max-width: 170px; }
+  .tile--cream.tile--square > svg { max-width: 250px; }
+  .lbl { position: absolute; left: 16px; bottom: 12px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: rgba(246, 237, 227, .5); }
+  .tile--cream .lbl, .tile--white .lbl { color: rgba(23, 17, 14, .5); }
+
+  .tile--icons { grid-column: 1 / -1; min-height: 0; padding: 30px 32px 44px; background: var(--choco); display: flex; gap: 34px; align-items: flex-end; justify-content: center; flex-wrap: wrap; }
+  .mini { display: grid; justify-items: center; gap: 10px; }
+  .mini small { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .ig__ring { display: grid; place-items: center; width: 124px; height: 124px; border-radius: 50%; padding: 4px; background: conic-gradient(from 200deg, #d49a63, #df5b43, #8a1d16, #d49a63); }
+  .ig__av { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 4px solid var(--choco); }
+  .ig__av svg, .app svg, .f svg { width: 100%; height: 100%; display: block; }
+  .ig__name { font-weight: 800; font-size: 13px; color: var(--cream) !important; }
+  .app { width: 84px; height: 84px; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 28px -14px rgba(0,0,0,.9); }
+  .browser { width: 220px; border-radius: 12px 12px 0 0; background: #2a201b; padding: 8px 8px 0; }
+  .tab { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: #3a2d26; border-radius: 9px 9px 0 0; font-size: 12.5px; color: #eadfd4; }
+  .tab .f { width: 16px; height: 16px; flex: none; border-radius: 3px; overflow: hidden; }
+  .tab .x { margin-left: auto; opacity: .6; }
+  .sizes { display: flex; gap: 16px; align-items: flex-end; }
+  .sizes .f { border-radius: 6px; overflow: hidden; }
+  .f32 { width: 32px; height: 32px; }
+  .f16 { width: 16px; height: 16px; border-radius: 3px !important; }
+  .f48 { width: 48px; height: 48px; }
+
+  .notes { padding: 56px 0 80px; color: var(--muted); }
+  .notes h3 { font-family: Anton, sans-serif; font-weight: 400; color: var(--cream); font-size: 30px; text-transform: uppercase; margin-bottom: 12px; }
+  .notes ul { padding-left: 18px; display: grid; gap: 6px; max-width: 860px; }
+  .notes b { color: var(--cream); }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile--hero { min-height: 360px; padding: 32px; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .tile--hero, .tile--cream { grid-column: auto; grid-row: auto; }
+    .num { font-size: 60px; }
+    .opt h2 { font-size: 32px; }
+  }
+
+  /* Modo exportación: un solo logo sobre fondo transparente */
+  body.export { background: transparent; }
+  body.export > *:not(#export) { display: none !important; }
+  #export { display: none; }
+  body.export #export { display: block; }
+  body.export #export svg { display: block; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Store Mareco · identidad visual</div>
+    <h1><em>cinco caminos para</em>tu nuevo logo</h1>
+    <p class="lead">Cinco propuestas con la paleta de la tienda: <b>negro, rojo ladrillo, marrón chocolate</b> y crema. Cada una se muestra en color sobre fondo oscuro y claro, a <b>una tinta</b> (para DTF, vinilo, bordado o sello) y en tamaño chico, como foto de perfil y favicon.</p>
+    <div class="meta">
+      <div class="sw">
+        <span><i style="background:#0d0a08"></i>Negro #0D0A08</span>
+        <span><i style="background:#c33a2a"></i>Rojo #C33A2A</span>
+        <span><i style="background:#8a1d16"></i>Bordó #8A1D16</span>
+        <span><i style="background:#311f17"></i>Chocolate #311F17</span>
+        <span><i style="background:#d49a63"></i>Caramelo #D49A63</span>
+        <span><i style="background:#f6ede3"></i>Crema #F6EDE3</span>
+      </div>
+      <nav class="jump" id="jump"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="opts"></main>
+
+<section class="wrap notes">
+  <h3>Cómo seguimos</h3>
+  <ul>
+    <li><b>Elegí una opción</b> (o una mezcla: por ejemplo, la tipografía de una con el ícono de otra).</li>
+    <li>La paso a <b>curvas</b> para que se vea igual en cualquier compu e imprenta, y te entrego SVG, PNG con fondo transparente, favicon y foto de perfil.</li>
+    <li>La aplico en la web: encabezado, pie, ícono de la pestaña y del celular.</li>
+  </ul>
+</section>
+
+<div id="export"></div>
+
+<script>
+(function () {
+  /* ---------------------------- Paletas ---------------------------- */
+  const P = {
+    dark:  { key: 'dark',  bg: '#0d0a08', ink: '#f6ede3', acc: '#df5b43', acc2: '#d49a63', sub: '#bfab9d', deep: '#8a1d16', deep2: '#4f100c', mono: false, light: false },
+    cream: { key: 'cream', bg: '#f6ede3', ink: '#17110e', acc: '#b02a1e', acc2: '#9a6440', sub: '#5c3826', deep: '#8a1d16', deep2: '#4f100c', mono: false, light: true },
+    black: { key: 'black', bg: '#ffffff', ink: '#0d0a08', mono: true, light: true },
+    white: { key: 'white', bg: '#000000', ink: '#ffffff', mono: true, light: false },
+  };
+  // En una tinta, todos los colores son el mismo
+  ['black', 'white'].forEach((k) => { const p = P[k]; p.acc = p.acc2 = p.sub = p.deep = p.deep2 = p.ink; });
+
+  let n = 0;
+  const uid = () => 'm' + (++n);
+  const FONT = {
+    display: "Anton, Impact, sans-serif",
+    script: "'Mrs Saint Delafield', cursive",
+    serif: "'Playfair Display', Georgia, serif",
+    sans: "Manrope, system-ui, sans-serif",
+    bold: "'Bowlby One', Impact, sans-serif",
+  };
+  const redGrad = (id, angle) => `<linearGradient id="${id}" x1="0" y1="0" x2="${angle ? 1 : 0}" y2="1"><stop offset="0" stop-color="#e0573f"/><stop offset=".5" stop-color="#b3291d"/><stop offset="1" stop-color="#6f1712"/></linearGradient>`;
+  const svg = (vb, body, label = 'Store Mareco') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>`;
+
+  // Aguja: punta en (0,0), cabeza hacia arriba. El ojo es un hueco (evenodd).
+  const NEEDLE = 'M0 0 C1.4 -38 5 -112 5 -140 C5 -162 -5 -162 -5 -140 C-5 -112 -1.4 -38 0 0 Z ' +
+                 'M0 -150 C1.5 -150 1.9 -146 1.9 -143 L1.9 -133 C1.9 -130 1.5 -127 0 -127 C-1.5 -127 -1.9 -130 -1.9 -133 L-1.9 -143 C-1.9 -146 -1.5 -150 0 -150 Z';
+  const needle = (x, y, rot, scale, fill) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})"><path d="${NEEDLE}" fill="${fill}" fill-rule="evenodd"/></g>`;
+  // Destello de 4 puntas
+  const STAR = 'M0 -1 C.12 -.12 .12 -.12 1 0 C.12 .12 .12 .12 0 1 C-.12 .12 -.12 .12 -1 0 C-.12 -.12 -.12 -.12 0 -1 Z';
+  const star = (x, y, r, fill, stroke = 'none', sw = 0) => `<path d="${STAR}" transform="translate(${x} ${y}) scale(${r})" fill="${fill}" stroke="${stroke}" stroke-width="${sw / r}" stroke-linejoin="round"/>`;
+
+  /* ======================= 01 · CLÁSICA ======================= */
+  function logo1(p) {
+    return svg('0 0 640 290', `
+      <text x="88" y="96" transform="rotate(-6 88 96)" font-family="${FONT.script}" font-size="100" fill="${p.acc}">store</text>
+      <text x="58" y="212" font-family="${FONT.display}" font-size="136" letter-spacing="3" fill="${p.ink}">MARECO</text>
+      <path d="M567 95 C 586 58, 630 70, 616 106 C 604 136, 560 146, 555 184 C 551 214, 536 238, 510 242" fill="none" stroke="${p.acc2}" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M496 242 L 74 242" fill="none" stroke="${p.acc2}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="16 10"/>
+      <circle cx="64" cy="242" r="5.5" fill="${p.acc2}"/>
+      ${needle(520, 226, 20, 1.02, p.ink)}
+      <text x="284" y="280" text-anchor="middle" font-family="${FONT.serif}" font-style="italic" font-weight="500" font-size="20" letter-spacing="7.5" fill="${p.sub}">ESTAMPADOS Y COSTURAS</text>`);
+  }
+  function icon1(p, id) {
+    const bg = p.mono ? p.ink : (p.light ? p.bg : `url(#${id})`);
+    const fg = p.mono ? p.bg : (p.light ? p.acc : '#f6ede3');
+    return svg('0 0 100 100', `<defs>${redGrad(id, true)}</defs>
+      <rect width="100" height="100" fill="${bg}"/>
+      <text x="44" y="77" text-anchor="middle" font-family="${FONT.display}" font-size="66" fill="${fg}">M</text>
+      ${needle(63, 86, 30, .4, fg)}`);
+  }
+
+  /* ======================= 02 · PUNTADA ======================= */
+  // M dibujada como puntadas de costura; el hilo sigue hasta la aguja.
+  function stitchM(color, w, x = 0, y = 0, s = 1, gap = 13) {
+    const segs = [['M40 196 L40 60', 4], ['M40 60 L108 150', 3], ['M108 150 L176 60', 3]];
+    const len = (d) => { const [a, b, c, e] = d.match(/-?\d+(\.\d+)?/g).map(Number); return Math.hypot(c - a, e - b); };
+    return `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round">` +
+      segs.map(([d, k]) => { const L = len(d); const dash = (L - gap * (k - 1)) / k; return `<path d="${d}" stroke-dasharray="${dash.toFixed(2)} ${gap}"/>`; }).join('') + '</g>';
+  }
+  // Aguja vertical que hace de última pata de la M (punta abajo)
+  const needleLeg = (x, y, sx, sy, fill) => `<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="${NEEDLE}" fill="${fill}" fill-rule="evenodd"/></g>`;
+  function logo2(p) {
+    return svg('0 0 660 250', `
+      ${stitchM(p.acc, 15, 0, 6)}
+      <path d="M181 80 C 194 58, 218 46, 234 58 C 248 69, 242 92, 262 100" fill="none" stroke="${p.acc2}" stroke-width="3" stroke-linecap="round"/>
+      ${needleLeg(176, 222, 1.55, .98, p.ink)}
+      <text x="296" y="92" font-family="${FONT.sans}" font-weight="800" font-size="17" letter-spacing="13" fill="${p.acc2}">STORE</text>
+      <text x="292" y="166" font-family="${FONT.sans}" font-weight="800" font-size="78" letter-spacing="5" fill="${p.ink}">MARECO</text>
+      <path d="M298 186 L 640 186" stroke="${p.acc}" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 9"/>
+      <text x="296" y="216" font-family="${FONT.sans}" font-weight="700" font-size="14" letter-spacing="5.6" fill="${p.sub}">ESTAMPADOS Y COSTURAS</text>`);
+  }
+  function icon2(p, id) {
+    const bg = p.mono ? p.ink : (p.light ? p.bg : `url(#${id})`);
+    const fg = p.mono ? p.bg : (p.light ? p.acc : '#f6ede3');
+    return svg('0 0 100 100', `<defs>${redGrad(id, true)}</defs><rect width="100" height="100" fill="${bg}"/>
+      ${stitchM(fg, 22, 10, 10, .38, 15)}
+      ${needleLeg(76.9, 92, .38 * 2.3, .38 * .98, fg)}`);
+  }
+
+  /* ======================= 03 · SELLO ======================= */
+  function logo3(p, id) {
+    const disc = !p.light && !p.mono;
+    const line = disc ? '#f6ede3' : p.acc;
+    const txt = disc ? '#f6ede3' : p.acc;
+    const mCol = disc ? '#f6ede3' : p.ink;
+    const band = p.mono ? p.ink : p.acc2;
+    const bandTxt = p.mono ? p.bg : (p.light ? '#f6ede3' : '#17110e');
+    const tail = p.mono ? p.ink : (p.light ? '#6b4128' : '#9a6440');
+    return svg('0 0 400 400', `<defs>${redGrad(id + 'g', true)}
+        <path id="${id}t" d="M 55 200 A 145 145 0 0 1 345 200"/>
+        <path id="${id}b" d="M 31 200 A 169 169 0 0 0 369 200"/></defs>
+      ${disc ? `<circle cx="200" cy="200" r="197" fill="url(#${id}g)"/>` : ''}
+      <circle cx="200" cy="200" r="187" fill="none" stroke="${line}" stroke-width="3"/>
+      <circle cx="200" cy="200" r="125" fill="none" stroke="${line}" stroke-width="3"/>
+      <circle cx="200" cy="200" r="115" fill="none" stroke="${disc ? '#d49a63' : p.acc2}" stroke-width="2.4" stroke-dasharray="7 6"/>
+      <text font-family="${FONT.display}" font-size="41" letter-spacing="9" fill="${txt}"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">STORE MARECO</textPath></text>
+      <text font-family="${FONT.sans}" font-weight="800" font-size="17" letter-spacing="5" fill="${txt}"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">ESTAMPADOS Y COSTURAS</textPath></text>
+      ${star(44, 200, 9, txt)}${star(356, 200, 9, txt)}
+      <text x="200" y="250" text-anchor="middle" font-family="${FONT.display}" font-size="150" fill="${mCol}">M</text>
+      <path d="M104 262 L132 262 L132 294 L104 294 L114 278 Z" fill="${tail}"/>
+      <path d="M296 262 L268 262 L268 294 L296 294 L286 278 Z" fill="${tail}"/>
+      <rect x="122" y="252" width="156" height="34" fill="${band}"/>
+      <text x="200" y="275" text-anchor="middle" font-family="${FONT.sans}" font-weight="800" font-size="14" letter-spacing="3.6" fill="${bandTxt}">DON TORCUATO</text>`);
+  }
+  function icon3(p, id) {
+    const bg = p.mono ? p.ink : (p.light ? p.bg : `url(#${id})`);
+    const fg = p.mono ? p.bg : (p.light ? p.acc : '#f6ede3');
+    const st = p.mono ? p.bg : (p.light ? p.acc2 : '#d49a63');
+    return svg('0 0 100 100', `<defs>${redGrad(id, true)}</defs>
+      <rect width="100" height="100" fill="${bg}"/>
+      <circle cx="50" cy="50" r="41" fill="none" stroke="${fg}" stroke-width="3"/>
+      <circle cx="50" cy="50" r="35" fill="none" stroke="${st}" stroke-width="2.4" stroke-dasharray="4.5 3.6"/>
+      <text x="50" y="69" text-anchor="middle" font-family="${FONT.display}" font-size="52" fill="${fg}">M</text>`);
+  }
+
+  /* ======================= 04 · ETIQUETA ======================= */
+  function logo4(p, id) {
+    const body = p.mono ? p.ink : `url(#${id}g)`;
+    const fold = p.mono ? p.ink : '#4f100c';
+    const k = p.mono ? p.bg : '#f6ede3';      // texto principal
+    const k2 = p.mono ? p.bg : '#e0ad7a';     // detalles caramelo
+    return svg('0 0 600 270', `<defs>${redGrad(id + 'g')}
+        <pattern id="${id}w" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 1 H6" stroke="#fff" stroke-width=".8" opacity=".07"/></pattern></defs>
+      <path d="M60 60 L28 74 L28 196 L60 210 Z" fill="${fold}"/>
+      <path d="M540 60 L572 74 L572 196 L540 210 Z" fill="${fold}"/>
+      ${p.mono ? `<path d="M60 60 V210 M540 60 V210" stroke="${p.bg}" stroke-width="3"/>` : ''}
+      <rect x="58" y="56" width="484" height="158" rx="3" fill="${body}"/>
+      ${p.mono ? '' : `<rect x="58" y="56" width="484" height="158" fill="url(#${id}w)"/>`}
+      <path d="M78 66 V204 M522 66 V204" stroke="${k}" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round" opacity="${p.mono ? 1 : .85}"/>
+      <rect x="96" y="72" width="408" height="126" rx="2" fill="none" stroke="${k2}" stroke-width="1.2" opacity="${p.mono ? 1 : .55}"/>
+      <text x="300" y="116" text-anchor="middle" font-family="${FONT.script}" font-size="74" fill="${k2}">store</text>
+      <text x="300" y="170" text-anchor="middle" font-family="${FONT.serif}" font-weight="900" font-size="66" letter-spacing="12" fill="${k}">MARECO</text>
+      <text x="300" y="190" text-anchor="middle" font-family="${FONT.sans}" font-weight="800" font-size="11" letter-spacing="5.4" fill="${k2}">ESTAMPADOS Y COSTURAS</text>`);
+  }
+  function icon4(p, id) {
+    const bg = p.mono ? p.ink : (p.light ? p.bg : `url(#${id})`);
+    const fg = p.mono ? p.bg : (p.light ? p.deep : '#f6ede3');
+    const st = p.mono ? p.bg : (p.light ? p.acc2 : '#e0ad7a');
+    return svg('0 0 100 100', `<defs>${redGrad(id)}</defs>
+      <rect width="100" height="100" fill="${bg}"/>
+      <path d="M17 12 V88 M83 12 V88" stroke="${st}" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+      <text x="50" y="70" text-anchor="middle" font-family="${FONT.serif}" font-weight="900" font-size="58" fill="${fg}">M</text>`);
+  }
+
+  /* ======================= 05 · STICKER ======================= */
+  function logo5(p, id) {
+    const T = (extra) => `<text x="320" y="214" text-anchor="middle" font-family="${FONT.bold}" font-size="112" letter-spacing="1" ${extra}>MARECO</text>`;
+    if (p.mono) {
+      return svg('-30 -20 700 360', `<g transform="rotate(-7 320 170)">
+          ${T(`fill="${p.ink}"`)}
+          <g transform="translate(150 84) rotate(-12)"><rect x="-66" y="-21" width="132" height="42" rx="21" fill="${p.ink}"/>
+            <text y="10" text-anchor="middle" font-family="${FONT.display}" font-size="27" letter-spacing="6" fill="${p.bg}">STORE</text></g>
+          ${star(556, 92, 20, p.ink)}${star(104, 238, 12, p.ink)}
+          <text x="452" y="262" text-anchor="middle" font-family="${FONT.sans}" font-weight="800" font-size="14" letter-spacing="4" fill="${p.ink}">ESTAMPADOS · COSTURAS</text>
+        </g>`);
+    }
+    const die = p.light ? '#ffffff' : '#f6ede3';
+    const out = '#0d0a08';
+    return svg('-30 -20 700 360', `<defs>${redGrad(id + 'g')}
+        <filter id="${id}s" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="${p.light ? .22 : .55}"/></filter></defs>
+      <g transform="rotate(-7 320 170)">
+        <g filter="url(#${id}s)">
+          ${T(`fill="${die}" stroke="${die}" stroke-width="38" stroke-linejoin="round"`)}
+          <g transform="translate(150 84) rotate(-12)"><rect x="-78" y="-33" width="156" height="66" rx="33" fill="${die}"/></g>
+          <g transform="translate(430 264)"><rect x="-144" y="-22" width="288" height="44" rx="22" fill="${die}"/></g>
+        </g>
+        <g transform="translate(7 7)">${T(`fill="${out}" stroke="${out}" stroke-width="9" stroke-linejoin="round"`)}</g>
+        ${T(`fill="url(#${id}g)" stroke="${out}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"`)}
+        <g transform="translate(150 84) rotate(-12)"><rect x="-66" y="-21" width="132" height="42" rx="21" fill="#d49a63" stroke="${out}" stroke-width="4"/>
+          <text y="10" text-anchor="middle" font-family="${FONT.display}" font-size="27" letter-spacing="6" fill="${out}">STORE</text></g>
+        <g transform="translate(430 264)"><rect x="-134" y="-14" width="268" height="28" rx="14" fill="${out}"/>
+          <text y="5" text-anchor="middle" font-family="${FONT.sans}" font-weight="800" font-size="12.5" letter-spacing="3.6" fill="#f6ede3">ESTAMPADOS · COSTURAS</text></g>
+        ${star(556, 92, 22, '#d49a63', out, 3.5)}${star(102, 240, 13, '#d49a63', out, 3)}
+      </g>`);
+  }
+  function icon5(p, id) {
+    if (p.mono) {
+      return svg('0 0 100 100', `<rect width="100" height="100" fill="${p.ink}"/>
+        <text x="50" y="72" text-anchor="middle" transform="rotate(-8 50 50)" font-family="${FONT.bold}" font-size="56" fill="${p.bg}">M</text>`);
+    }
+    const bg = p.light ? p.bg : '#17110e';
+    const die = p.light ? '#ffffff' : '#f6ede3';
+    const T = (extra) => `<text x="50" y="72" text-anchor="middle" font-family="${FONT.bold}" font-size="56" ${extra}>M</text>`;
+    return svg('0 0 100 100', `<defs>${redGrad(id)}</defs>
+      <rect width="100" height="100" fill="${bg}"/>
+      <g transform="rotate(-8 50 50)">
+        ${T(`fill="${die}" stroke="${die}" stroke-width="16" stroke-linejoin="round"`)}
+        <g transform="translate(3 3)">${T('fill="#0d0a08" stroke="#0d0a08" stroke-width="4" stroke-linejoin="round"')}</g>
+        ${T(`fill="url(#${id})" stroke="#0d0a08" stroke-width="4" stroke-linejoin="round" paint-order="stroke"`)}
+      </g>`);
+  }
+
+  /* --------------------------- Opciones --------------------------- */
+  const OPTS = [
+    { id: 'clasica',  n: '01', name: 'Clásica',  tag: 'Evolución', logo: logo1, icon: icon1,
+      desc: 'Toma el logo que ya usan (<b>"store" manuscrito, MARECO en bloque y la aguja</b>) y lo ordena: el hilo sale de la aguja y se convierte en una costura que subraya el nombre. Es el cambio más seguro: tus clientes lo siguen reconociendo.' },
+    { id: 'puntada',  n: '02', name: 'Puntada',  tag: 'Monograma', logo: logo2, icon: icon2,
+      desc: 'La <b>M está cosida a mano</b>, puntada por puntada, y el hilo sigue hasta la aguja, como si recién la terminaras. El nombre va en una letra moderna y limpia. Es la más gráfica: el ícono funciona solo, en etiquetas, bolsas y stickers.' },
+    { id: 'sello',    n: '03', name: 'Sello de taller', tag: 'Insignia', logo: logo3, icon: icon3, square: true,
+      desc: 'Una <b>insignia circular</b> con el nombre, el oficio y el barrio (<b>Don Torcuato</b>), con aire de taller artesanal. Ideal para sellar bolsas y packaging, para el perfil de Instagram y como etiqueta en la espalda de las remeras.' },
+    { id: 'etiqueta', n: '04', name: 'Etiqueta',  tag: 'Textil', logo: logo4, icon: icon4,
+      desc: 'El logo es una <b>etiqueta tejida</b>, de las que van cosidas en el cuello de la ropa: bordó con costuras a los lados y MARECO en una tipografía con serifa. Es la más "marca de ropa" de todas y se puede mandar a hacer en etiquetas reales.' },
+    { id: 'sticker',  n: '05', name: 'Sticker',   tag: 'Urbano', logo: logo5, icon: icon5,
+      desc: 'Letras <b>gruesas, inclinadas y con borde troquelado</b>, como uno de tus stickers. Es la más urbana y deportiva, y queda muy bien en remeras, buzos y redes. Es la que más se aleja del logo actual.' },
+  ];
+
+  /* ------------------------- Modo exportación ------------------------- */
+  const q = new URLSearchParams(location.search);
+  if (q.get('export')) {
+    const o = OPTS.find((x) => x.id === q.get('export'));
+    const pal = P[q.get('v') || 'dark'];
+    const w = +(q.get('w') || 1600);
+    const el = document.getElementById('export');
+    el.innerHTML = (q.get('k') === 'icon' ? o.icon : o.logo)(pal, uid());
+    el.firstElementChild.setAttribute('width', w);
+    el.firstElementChild.removeAttribute('height');
+    document.body.classList.add('export');
+    if (q.get('bg')) document.body.style.background = pal.bg;
+    return;
+  }
+
+  /* ----------------------------- Lámina ----------------------------- */
+  document.getElementById('jump').innerHTML = OPTS.map((o) => `<a href="#${o.id}">${o.n} · ${o.name}</a>`).join('');
+  const tile = (cls, label, inner, sq) => `<figure class="tile ${cls}${sq ? ' tile--square' : ''}">${inner}<figcaption class="lbl">${label}</figcaption></figure>`;
+  document.getElementById('opts').innerHTML = OPTS.map((o) => `
+    <section class="opt" id="${o.id}">
+      <div class="opt__head"><span class="num">${o.n}</span>
+        <h2>${o.name}<small>${o.tag.toUpperCase()}</small></h2>
+        <p class="opt__desc">${o.desc}</p></div>
+      <div class="grid">
+        ${tile('tile--hero', 'Color · fondo oscuro', o.logo(P.dark, uid()), o.square)}
+        ${tile('tile--cream', 'Color · fondo claro', o.logo(P.cream, uid()), o.square)}
+        ${tile('tile--white', 'Una tinta · negro', o.logo(P.black, uid()), o.square)}
+        ${tile('tile--black', 'Una tinta · blanco', o.logo(P.white, uid()), o.square)}
+        <div class="tile tile--icons">
+          <div class="mini"><span class="ig__ring"><span class="ig__av">${o.icon(P.dark, uid())}</span></span><small class="ig__name">store.mareco</small></div>
+          <div class="mini"><span class="app">${o.icon(P.dark, uid())}</span><small>Ícono</small></div>
+          <div class="mini"><span class="app">${o.icon(P.cream, uid())}</span><small>Versión clara</small></div>
+          <div class="mini"><span class="app">${o.icon(P.white, uid())}</span><small>Una tinta</small></div>
+          <div class="mini"><div class="browser"><div class="tab"><span class="f">${o.icon(P.dark, uid())}</span>Store Mareco<span class="x">✕</span></div></div><small>Pestaña del navegador (16 px)</small></div>
+          <div class="mini"><div class="sizes"><span class="f f48">${o.icon(P.dark, uid())}</span><span class="f f32">${o.icon(P.dark, uid())}</span><span class="f f16">${o.icon(P.dark, uid())}</span></div><small>48 · 32 · 16 px</small></div>
+        </div>
+      </div>
+    </section>`).join('');
+})();
+</script>
+</body>
+</html>

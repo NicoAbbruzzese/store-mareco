@@ -1,0 +1,7 @@
+# Paquete generado para subir al hosting
+*.zip
+
+# Configuración local
+.claude/
+.DS_Store
+Thumbs.db
