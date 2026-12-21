@@ -1,0 +1,37 @@
+{
+  "visible": true,
+  "name": "Conjunto deportivo para equipos",
+  "category": "content/categories/sublimacion.json",
+  "type": "Deportivo",
+  "price": 54900,
+  "illustration": "jersey",
+  "featured": false,
+  "isNew": false,
+  "description": "Camiseta + short personalizados para tu equipo de fútbol 5, hockey o vóley. Nombre, número y escudo.",
+  "details": [
+    "Precio por conjunto",
+    "Descuento por cantidad: consultanos",
+    "Tela deportiva respirable"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "A elección"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 90
+}

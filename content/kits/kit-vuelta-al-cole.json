@@ -1,0 +1,51 @@
+{
+  "visible": true,
+  "name": "Kit vuelta al cole",
+  "parts": [
+    {
+      "product": "content/products/etiquetas-escolares-textil.json",
+      "quantity": 1
+    },
+    {
+      "product": "content/products/etiquetas-escolares-uv.json",
+      "quantity": 1
+    }
+  ],
+  "photos": [
+    "assets/img/stickers/escolares-textil.webp",
+    "assets/img/stickers/escolares-uv.webp"
+  ],
+  "description": "Todo con nombre: una plancha para la ropa y otra para los útiles.",
+  "details": [
+    "1 plancha de etiquetas textiles para guardapolvo y abrigos",
+    "1 plancha UV para lápices, botella y tápers",
+    "Misma temática en las dos"
+  ],
+  "customFields": [
+    {
+      "id": "nombre",
+      "label": "Nombre y apellido",
+      "placeholder": "Ej: Rebeca Suárez",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 30
+    },
+    {
+      "id": "grado",
+      "label": "Grado / sala",
+      "placeholder": "Ej: 4°C",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 20
+    },
+    {
+      "id": "diseno",
+      "label": "Temática",
+      "placeholder": "Ej: dinosaurios, unicornios, tu club…",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 60
+    }
+  ],
+  "order": 370
+}

@@ -1,0 +1,8 @@
+{
+  "showInMenu": true,
+  "label": "Papelería",
+  "line": "Etiquetas, tarjetas y productos de papel",
+  "blurb": "Fotos, tarjetas y etiquetas para regalar o para que tu marca llegue completa.",
+  "photo": "assets/img/accesorios/polaroid.webp",
+  "order": 60
+}

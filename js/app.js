@@ -6,9 +6,10 @@
 
   const C = window.MARECO_CONFIG;
   const PRODUCTS = window.MARECO_PRODUCTS;
-  const CATS = window.MARECO_CATEGORIES;
+  const CATS = window.MARECO_CATEGORIES.filter((c) => !c.hidden);
+  const TXT = window.MARECO_TEXTS; // textos y fotos editables (content/pages)
   const { ICONS, payBadge, ILLUS } = window.MARECO_UI;
-  const { logo, P: LOGO } = window.MARECO_LOGO;
+  const { logo: drawnLogo, P: LOGO } = window.MARECO_LOGO;
 
   /* ------------------------------ Utilidades ------------------------------ */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -18,21 +19,22 @@
   const icon = (name) => `<i data-icon="${name}">${ICONS[name] || ''}</i>`;
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
-  const catById = Object.fromEntries([...CATS, window.MARECO_COMBOS_CAT].map((c) => [c.id, c]));
+  const catById = Object.fromEntries([...window.MARECO_CATEGORIES, window.MARECO_COMBOS_CAT].map((c) => [c.id, c]));
   const DISC = C.payments.transferDiscount || 0;
   const PCT = Math.round(DISC * 100);
   const N_CUOTAS = C.cuotasSinInteres || 1;
+  const HAS_CUOTAS = N_CUOTAS > 1;
+  // Si suben un logo propio se usa esa imagen; si no, el logo dibujado que se anima.
+  const logo = (kind, cls = '') => (C.brand.logo ? `<img class="lg lg--img ${cls}" src="${C.brand.logo}" alt="${esc(C.brand.name)}">` : drawnLogo(kind, cls));
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
   const WA = (text) => `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(text)}`;
   const MAIL = (subject, body) => `mailto:${C.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  // Fotos que llenan el cuadro; el resto son recortes con fondo transparente.
-  const PHOTO_RE = /(tote-pasto|tote-mural|bolsas-lienzo|polaroid|escolares-uv|camiseta-sardelli|dtf-aplicacion|remeras-navidad|sticker-uv|remera-stickers|delantal|bolsitas-gatitos|\/hero\/)/;
-  const isPhoto = (src) => PHOTO_RE.test(src || '');
-  // Recortes oscuros: van sobre marfil para que la prenda se vea entera.
-  const LIGHT_RE = /(remera-negra-lisa|mariposa-azul|remera-sol-flores|coronados-gloria|disenos\/malas-vibras|plancha-casla|vasos-cumple|escolares-textil|sticker-mareco)/;
-  const stage = (src) => (isPhoto(src) ? 'is-photo' : LIGHT_RE.test(src || '') ? 'is-light' : 'is-dark');
+  // El fondo de cada foto lo decide el armado de la web (scripts/lib/images.mjs):
+  // is-photo llena el cuadro, is-light e is-dark son recortes con fondo transparente.
+  const stage = (src) => window.MARECO_IMG_STYLES[src] || 'is-photo';
+  const isPhoto = (src) => !!src && stage(src) === 'is-photo';
   const PROVINCIAS = ['Buenos Aires', 'CABA', 'Catamarca', 'Chaco', 'Chubut', 'Córdoba', 'Corrientes', 'Entre Ríos', 'Formosa', 'Jujuy', 'La Pampa', 'La Rioja', 'Mendoza', 'Misiones', 'Neuquén', 'Río Negro', 'Salta', 'San Juan', 'San Luis', 'Santa Cruz', 'Santa Fe', 'Santiago del Estero', 'Tierra del Fuego', 'Tucumán'];
-  const COLOR_DOTS = { Blanco: '#f4f1ec', Negro: '#111', Gris: '#8b8b8b', Marrón: '#5c3826', Chocolate: '#43291d', Azul: '#1f3a8a', Bordó: '#6a1611', 'A elección': 'conic-gradient(#9276c4,#e9b4c8,#7fb2d9,#f3f0eb,#9276c4)' };
+  const COLOR_DOTS = { Blanco: '#f4f1ec', Negro: '#111', Gris: '#8b8b8b', Marrón: '#5c3826', Chocolate: '#43291d', Azul: '#1f3a8a', Bordó: '#6a1611', Celeste: '#7fb2d9', Rojo: '#b3202a', Rosa: '#e9b4c8', Fucsia: '#c9317f', Violeta: '#7a58b0', Lila: '#b9a3dc', Verde: '#2f6b45', 'Verde militar': '#555b3a', Amarillo: '#efc63d', Naranja: '#dd7331', Beige: '#d9c7a8', Crudo: '#ebe2d0', Natural: '#dfd2b8', 'A elección': 'conic-gradient(#9276c4,#e9b4c8,#7fb2d9,#f3f0eb,#9276c4)' };
 
   const KEYS = { cart: 'mareco_cart_v1', favs: 'mareco_favs_v1', orders: 'mareco_orders_v1', cookies: 'mareco_cookies_ok', draft: 'mareco_checkout_v1' };
   const store = {
@@ -43,31 +45,35 @@
 
   /* -------------------------------- Precios ------------------------------- */
   const tierPrice = (p, qty) => { let price = p.tiers[0].price; for (const t of p.tiers) if (qty >= t.min) price = t.price; return price; };
-  const variantPrice = (p, label) => { const v = (p.variants || []).find((x) => x.label === label) || p.variants[0]; return v.price; };
+  const variantPrice = (p, label) => { const v = p.variants.find((x) => x.label === label) || p.variants[0]; return v.price; };
   const unitPrice = (p, variant, qtyForTier) => (p.tiers ? tierPrice(p, qtyForTier) : p.variants ? variantPrice(p, variant) : p.price);
-  // Kits: el precio sale de la suma de sus partes menos kitDiscount (config.js).
+  // Kits: el precio sale de la suma de sus partes menos kitDiscount (content/settings/promos.json).
   PRODUCTS.filter((p) => p.parts).forEach((p) => {
     const sum = p.parts.reduce((a, [id, qty]) => { const x = byId[id]; return a + unitPrice(x, x.variants && x.variants[0].label, qty) * qty; }, 0);
-    p.price = Math.round((sum * (1 - (C.kitDiscount || 0))) / 100) * 100;
-    if (C.kitDiscount) p.was = sum;
-    p.img = p.imgs[0];
+    p.price = p.price || Math.round((sum * (1 - (C.kitDiscount || 0))) / 100) * 100;
+    if (sum > p.price) p.was = sum;
+    if (p.imgs) p.img = p.imgs[0];
   });
   const isQuote = (p) => p.price === null;
+  // Stock 0 = agotado. Un kit se agota cuando falta cualquiera de sus partes.
+  const isSold = (p) => p.stock === 0 || (p.parts || []).some(([id]) => byId[id].stock === 0);
   const fromPrice = (p) => (p.variants ? Math.min(...p.variants.map((v) => v.price)) : p.tiers ? p.tiers[0].price : p.price);
   const lowestPrice = (p) => (p.tiers ? Math.min(...p.tiers.map((t) => t.price)) : fromPrice(p));
   const withDisc = (n) => n * (1 - DISC);
   const needsOptions = (p) => !!(p.sizes || (p.colors && p.colors.length > 1) || p.variants || p.minQty || p.parts);
   const askQuote = (p) => WA(`¡Hola Mareco! Quiero cotizar: ${p.name}. ¿Me pasás precio y tiempos?`);
 
+  const askStock = (p) => WA(`¡Hola Mareco! Vi que está agotado: ${p.name}. ¿Me avisás cuando vuelva?`);
+
   function priceBlock(p, { big = false, unit = null } = {}) {
     if (isQuote(p)) return '<div class="price"><span class="price__now">A cotizar</span></div>';
     const value = unit ?? fromPrice(p);
     const from = !unit && !!p.variants;
-    let h = `<div class="price">${from ? '<span class="price__from">Desde</span>' : ''}<span class="price__now">${money(value)}</span>${p.was ? `<s class="price__was">${money(p.was)}</s>` : ''}${p.unit ? `<span class="price__unit">${p.unit}</span>` : ''}</div>`;
+    let h = `<div class="price">${from ? '<span class="price__from">Desde</span>' : ''}<span class="price__now">${money(value)}</span>${p.was ? `<s class="price__was">${money(p.was)}</s>` : ''}${p.unit ? `<span class="price__unit">${esc(p.unit)}</span>` : ''}</div>`;
     if (!big) {
       if (p.minQty) h += `<span class="price__note">Mínimo ${p.minQty} unidades</span>`;
       else if (p.tiers && p.tiers.length > 1) h += `<span class="price__note">${money(lowestPrice(p))} por cantidad</span>`;
-      else if (value >= 6000) h += `<span class="price__note">${N_CUOTAS} cuotas de ${money(value / N_CUOTAS)}</span>`;
+      else if (HAS_CUOTAS && value >= 6000) h += `<span class="price__note">${N_CUOTAS} cuotas de ${money(value / N_CUOTAS)}</span>`;
     }
     return h;
   }
@@ -80,8 +86,11 @@
   };
 
   /* -------------------------------- Carrito ------------------------------- */
+  // Lo que se guardó en una visita anterior puede haber salido de la venta.
+  const loadCart = () => store.get(KEYS.cart, []).filter((i) => byId[i.id] && !isQuote(byId[i.id]) && !isSold(byId[i.id])
+    && (!i.variant || (byId[i.id].variants || []).some((v) => v.label === i.variant)));
   const Cart = {
-    items: store.get(KEYS.cart, []).filter((i) => byId[i.id]),
+    items: loadCart(),
     save() { store.set(KEYS.cart, this.items); updateHeader(); renderDrawer(); if (parseHash().path === '/checkout') render(); },
     keyOf(i) { return [i.id, i.variant || '', i.color || '', i.size || '', JSON.stringify(i.custom || {})].join('|'); },
     add(item) {
@@ -135,8 +144,8 @@
 
   function card(p, { reveal = true, big = false } = {}) {
     const fav = Favs.has(p.id);
-    const note = p.stock && p.stock <= 3 ? `Quedan ${p.stock}` : p.isNew ? 'Nuevo' : '';
-    const quick = isQuote(p)
+    const note = isSold(p) ? 'Agotado' : p.stock && p.stock <= 3 ? `Quedan ${p.stock}` : p.isNew ? 'Nuevo' : '';
+    const quick = isSold(p) ? '' : isQuote(p)
       ? `<a class="pcard__add" href="${askQuote(p)}" target="_blank" rel="noopener" aria-label="Pedir cotización de ${esc(p.name)}">${icon('whatsapp')}</a>`
       : `<button class="pcard__add" data-action="quick-add" data-id="${p.id}" aria-label="${needsOptions(p) ? 'Elegir opciones de' : 'Agregar al carrito'} ${esc(p.name)}">${icon('plus')}</button>`;
     return `
@@ -158,8 +167,9 @@
   const plural = (n, s) => `${n} ${s}${n === 1 ? '' : 's'}`;
 
   const payBadges = (ids) => `<div class="pbs">${ids.map(payBadge).join('')}</div>`;
-  const ALL_PAY = ['mp', 'visa', 'master', 'amex', 'naranja', 'cabal', 'diners', 'maestro', 'modo', 'cuentadni', 'uala', 'rapipago', 'pagofacil', 'paypal', 'transfer', 'cash'];
-  const ALL_SHIP = ['correo', 'andreani', 'moto', 'retiro'];
+  const inUse = new Set(C.payments.methods.flatMap((m) => m.badges));
+  const ALL_PAY = ['mp', 'visa', 'master', 'amex', 'naranja', 'cabal', 'diners', 'maestro', 'modo', 'cuentadni', 'uala', 'rapipago', 'pagofacil', 'paypal', 'transfer', 'cash'].filter((b) => inUse.has(b));
+  const ALL_SHIP = ['correo', 'andreani', 'moto', 'retiro'].filter((b) => C.shipping.some((s) => s.id.startsWith(b)));
 
   /* ---------------------------- Header y avisos --------------------------- */
   function updateHeader() {
@@ -257,8 +267,8 @@
     foot.innerHTML = `
       <div class="totals">
         <div class="totals__row"><span>Subtotal</span><b>${money(sub)}</b></div>
-        <div class="totals__row totals__row--disc"><span>Con transferencia (${PCT}% OFF)</span><b>${money(withDisc(sub))}</b></div>
-        <div class="totals__row"><span>Hasta ${N_CUOTAS} cuotas sin interés de</span><b>${money(sub / N_CUOTAS)}</b></div>
+        ${PCT ? `<div class="totals__row totals__row--disc"><span>Con transferencia (${PCT}% OFF)</span><b>${money(withDisc(sub))}</b></div>` : ''}
+        ${HAS_CUOTAS ? `<div class="totals__row"><span>Hasta ${N_CUOTAS} cuotas sin interés de</span><b>${money(sub / N_CUOTAS)}</b></div>` : ''}
       </div>
       <a class="btn btn--block btn--lg" href="#/checkout" data-close-drawer>Iniciar compra ${icon('arrowRight')}</a>
       <button class="btn btn--line btn--block btn--sm" data-close-drawer>Seguir comprando</button>`;
@@ -274,19 +284,22 @@
     </div></section>`;
 
   // 1 · Portada
-  const heroHTML = () => `
+  const heroHTML = () => {
+    const h = TXT.home.hero, p = byId[h.product];
+    return `
     <section class="hero">
       <div class="hero__stage">
-        <div class="hero__photo">${img('assets/img/hero/tote-mural.webp', 'Clienta con anteojos de sol y una tote bag de lienzo con la foto de su perro', 'fetchpriority="high"')}</div>
+        <div class="hero__photo">${img(h.photo, h.photoAlt, 'fetchpriority="high"')}</div>
         ${logo('completo', 'hero__logo')}
-        <a class="hero__cap" href="#/producto/tote-mascota"><b>Tote con tu mascota</b><span>${money(byId['tote-mascota'].price)}</span></a>
+        ${p ? `<a class="hero__cap" href="#/producto/${p.id}"><b>${esc(h.productLabel || p.name)}</b><span>${isQuote(p) ? 'A cotizar' : money(fromPrice(p))}</span></a>` : ''}
       </div>
       <div class="hero__copy">
-        <h1>Tu idea, hecha prenda</h1>
-        <p>Estampamos y cosemos remeras, tote bags, stickers y todo lo que quieras hacer tuyo.</p>
+        <h1>${esc(h.title)}</h1>
+        <p>${esc(h.text)}</p>
         <div class="btns"><a class="btn btn--lg" href="#/productos">Comprar</a><a class="link" href="#/personalizados">Personalizar algo</a></div>
       </div>
     </section>`;
+  };
 
   // El logo del encabezado se esconde mientras se ve el de la portada
   const coverObs = 'IntersectionObserver' in window && new IntersectionObserver(([en]) => $('#header').classList.toggle('is-cover', en.isIntersecting && en.target.isConnected), { rootMargin: '-90px 0px 0px' });
@@ -301,11 +314,11 @@
             <a class="crow reveal" href="#/productos?cat=${c.id}" data-i="${i}">
               <span class="crow__name">${esc(c.label)}</span>
               <span class="crow__line">${esc(c.line)}</span>
-              <span class="crow__img ${stage(c.img)}">${img(c.img)}</span>
+              <span class="crow__img ${stage(c.img)}">${c.img ? img(c.img) : ''}</span>
             </a>`).join('')}
         </nav>
       </div>
-      <div class="cats__view" aria-hidden="true">${CATS.map((c, i) => `<span class="cats__img ${stage(c.img)}${i === 4 ? ' is-on' : ''}">${img(c.img)}</span>`).join('')}</div>
+      <div class="cats__view" aria-hidden="true">${CATS.map((c, i) => `<span class="cats__img ${stage(c.img)}${i === Math.min(4, CATS.length - 1) ? ' is-on' : ''}">${c.img ? img(c.img) : ''}</span>`).join('')}</div>
     </div></section>`;
   function mountCats() {
     const pics = $$('.cats__img');
@@ -314,18 +327,14 @@
   }
 
   // 3 · Productos destacados: [id, título, productos, enlace, texto del enlace]
-  const FEATS = [
-    ['elegidos', 'Los más elegidos', ['tote-personalizada', 'remera-malas-vibras', 'camiseta-nombre-numero', 'remera-mariposa-azul', 'delantal-parrillero'], '#/productos', 'Ver toda la tienda'],
-    ['novedades', 'Novedades', ['remera-sol-flores', 'stickers-uv', 'remera-mariposa-argentina', 'etiquetas-escolares-textil', 'funda-almohada'], '#/productos?orden=nuevos', 'Ver todas las novedades'],
-    ['cantidad', 'Por cantidad', ['bolsa-lienzo-mayor', 'stickers-personalizados', 'pack-cumpleanos', 'bolsitas-cordon', 'bolsa-friselina'], '#/promos', 'Ver promos y combos'],
-  ];
+  const FEATS = TXT.home.featured.map((f, i) => [`destacados-${i}`, esc(f.title), f.products, esc(f.linkTo), f.linkText]);
   const featGrid = (f) => f[2].map((id) => byId[id]).filter(Boolean).map((p, i) => card(p, { reveal: false, big: i === 0 })).join('');
-  const featsHTML = () => `
+  const featsHTML = () => (!FEATS.length ? '' : `
     <section class="band" id="destacados"><div class="wrap">
-      ${shead({ title: 'Productos destacados', right: `<div class="tabs" role="tablist" aria-label="Destacados">${FEATS.map((f, i) => `<button role="tab" id="tab-${f[0]}" aria-controls="featPanel" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${f[1]}</button>`).join('')}</div>` })}
-      <div class="feat" id="featPanel" role="tabpanel" aria-labelledby="tab-elegidos">${featGrid(FEATS[0])}</div>
-      <p class="after"><a class="link" id="featMore" href="${FEATS[0][3]}">${FEATS[0][4]}</a></p>
-    </div></section>`;
+      ${shead({ title: esc(TXT.home.featuredTitle), right: `<div class="tabs" role="tablist" aria-label="Destacados">${FEATS.map((f, i) => `<button role="tab" id="tab-${f[0]}" aria-controls="featPanel" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${f[1]}</button>`).join('')}</div>` })}
+      <div class="feat" id="featPanel" role="tabpanel" aria-labelledby="tab-${FEATS[0][0]}">${featGrid(FEATS[0])}</div>
+      <p class="after"><a class="link" id="featMore" href="${FEATS[0][3]}">${esc(FEATS[0][4])}</a></p>
+    </div></section>`);
   function mountFeats() {
     const tabs = $$('.tabs [role="tab"]'), panel = $('#featPanel');
     let t0;
@@ -348,9 +357,8 @@
 
   // 4 · Personalizados: probador en vivo
   const INKS = [['Negro', '#17181a'], ['Marfil', '#f3f0eb'], ['Violeta', '#9276c4'], ['Celeste', '#6fb1de'], ['Rojo', '#c8323a']];
-  const STEPS = [['Elegís', 'Prenda, talle y color.'], ['Nos mandás tu idea', 'Una foto, una frase o un boceto por WhatsApp.'], ['Aprobás la prueba', 'Ves cómo queda antes de que lo produzcamos.'], ['Lo recibís', 'Retirás en Don Torcuato o te lo enviamos.']];
   const stepsHTML = () => `
-    <ol class="steps reveal">${STEPS.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}
+    <ol class="steps reveal">${TXT.custom.steps.map((s) => `<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`).join('')}
     </ol>`;
   const stepsThread = '<svg class="steps__thread reveal" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30C80 30 90 6 150 6S250 54 330 54 440 8 520 8s110 44 190 44S840 10 910 10s120 34 180 34 80-14 110-14"/></svg>';
   const tryHTML = (tag = 'h2') => `
@@ -366,8 +374,8 @@
         </svg>
       </div>
       <form class="try__form" id="tryForm" novalidate>
-        <${tag}>Personalizados</${tag}>
-        <p>Escribí un nombre y un número y mirá cómo queda. Después elegís el talle y nosotros lo estampamos.</p>
+        <${tag}>${esc(TXT.custom.title)}</${tag}>
+        <p>${esc(TXT.custom.text)}</p>
         <div class="form-grid">
           <label class="field"><span>Nombre</span><input class="input" id="tryN" maxlength="14" autocomplete="off" placeholder="Giuli"></label>
           <label class="field"><span>Número</span><input class="input" id="tryD" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="10"></label>
@@ -402,6 +410,7 @@
     });
     f.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!byId['camiseta-nombre-numero']) return window.open(WA(`¡Hola Mareco! Quiero una remera ${val('tee').toLowerCase()} con el nombre ${$('#tryN').value.trim() || '-'} y el número ${$('#tryD').value || '-'}, estampa ${val('ink').toLowerCase()}.`), '_blank', 'noopener');
       prefill = { id: 'camiseta-nombre-numero', color: val('tee'), custom: { nombre: $('#tryN').value.trim(), numero: $('#tryD').value, estampa: val('ink') } };
       location.hash = '#/producto/camiseta-nombre-numero';
     });
@@ -417,7 +426,10 @@
   ].filter(Boolean);
   const perksHTML = () => `<ul class="perks reveal">${perks.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>`;
   const combosGrid = () => `<div class="combos">${PRODUCTS.filter((p) => p.cat === 'combos').sort((a, b) => (b.parts ? 1 : 0) - (a.parts ? 1 : 0)).map((p) => card(p)).join('')}</div>`;
-  const qtyHTML = () => `
+  // El deslizador usa los precios por cantidad de los stickers; sin ese producto no se muestra.
+  const stickers = byId['stickers-personalizados'];
+  const hasQty = !!(stickers && stickers.tiers && !isSold(stickers));
+  const qtyHTML = () => (!hasQty ? '' : `
     <form class="qtool reveal" id="qtool">
       <div><h3>¿Cuántos stickers necesitás?</h3><p>Deslizá la aguja: el precio por unidad baja a medida que sumás.</p></div>
       <div>
@@ -425,9 +437,10 @@
         <div class="range"><span class="range__needle" aria-hidden="true">${miniNeedle}</span><input type="range" id="qR" min="1" max="100" value="25" aria-label="Cantidad de stickers"></div>
         <button class="btn btn--dark">Agregar al carrito</button>
       </div>
-    </form>`;
+    </form>`);
   function mountQty() {
-    const p = byId['stickers-personalizados'], r = $('#qR'), f = $('#qtool');
+    if (!hasQty) return;
+    const p = stickers, r = $('#qR'), f = $('#qtool');
     const sync = () => {
       const q = +r.value, u = tierPrice(p, q);
       f.style.setProperty('--p', (q - 1) / 99);
@@ -439,43 +452,40 @@
   }
   const promosHTML = () => `
     <section class="band band--marfil" id="promos"><div class="wrap">
-      ${shead({ title: 'Promociones y combos', text: 'Kits armados para regalar, para el cole o para tu cumple.', right: '<a class="link" href="#/promos">Ver precios por cantidad</a>' })}
+      ${shead({ title: esc(TXT.home.promos.title), text: esc(TXT.home.promos.text), right: '<a class="link" href="#/promos">Ver precios por cantidad</a>' })}
       ${combosGrid()}${qtyHTML()}${perksHTML()}
     </div></section>`;
 
   // 6 · Confianza Mareco
-  const WORKS = [
-    ['lifestyle/delantal-cliente', 'Cliente con su delantal parrillero personalizado', 'Delantal para el asador'],
-    ['lifestyle/camiseta-sardelli', 'Camiseta blanca con nombre y número en la espalda', 'Camiseta con nombre y número'],
-    ['accesorios/polaroid', 'Foto estilo Polaroid impresa en el taller', 'Fotos estilo Polaroid'],
-    ['lifestyle/remera-stickers-cliente', 'Remera negra estampada con varios diseños', 'Remera con varias estampas'],
-  ];
   function payHTML() {
     const groups = [];
     C.payments.methods.forEach((m) => { let g = groups.find((x) => x.n === m.group); if (!g) groups.push((g = { n: m.group, m: [] })); g.m.push(m); });
     return `<div class="pays">
-      <div class="reveal"><h2>Pagás como te quede cómodo</h2><p>Los pagos con tarjeta se hacen en Mercado Pago. En esta web nunca te pedimos los datos de tu tarjeta.</p></div>
+      <div class="reveal"><h2>${esc(TXT.howTo.payTitle)}</h2><p>${esc(TXT.howTo.payText)}</p></div>
       <dl class="pays__l reveal">${groups.map((g) => `<div><dt>${esc(g.n)}</dt><dd><span>${g.m.length === 1 && g.m[0].label === g.n ? esc(g.m[0].desc.split('. ')[0]) : esc(g.m.map((m, i) => (i && /^(Tarjeta|Efectivo)/.test(m.label) ? m.label.toLowerCase() : m.label)).join(', '))}</span>${payBadges([...new Set(g.m.flatMap((m) => m.badges))])}</dd></div>`).join('')}</dl>
     </div>`;
   }
+  const workHTML = (w, i) => `<figure class="work${i < 0 ? ' work--wide' : ''} reveal"><span>${img(w.photo, w.alt)}</span><figcaption>${esc(w.caption)}</figcaption></figure>`;
   const trustHTML = () => `
     <section class="band trust" id="confianza"><div class="wrap">
-      ${shead({ title: 'Confianza Mareco', text: 'Trabajos reales que salieron del taller.', right: `<a class="link" href="${C.contact.instagramUrl}" target="_blank" rel="noopener">Más en @${esc(C.contact.instagram)}</a>` })}
-      <div class="works">${WORKS.map(([s, a, c]) => `<figure class="work reveal"><span>${img(`assets/img/${s}.webp`, a)}</span><figcaption>${c}</figcaption></figure>`).join('')}</div>
+      ${shead({ title: esc(TXT.home.trust.title), text: esc(TXT.home.trust.text), right: `<a class="link" href="${C.contact.instagramUrl}" target="_blank" rel="noopener">Más en @${esc(C.contact.instagram)}</a>` })}
+      <div class="works">${TXT.home.works.map(workHTML).join('')}</div>
       <div class="says">
-        <figure class="work work--wide reveal"><span>${img('assets/img/bolsas/bolsitas-gatitos.webp', 'Musculosa y bolsitas de lienzo con el mismo diseño')}</span><figcaption>Musculosa y bolsitas para una guardería felina</figcaption></figure>
+        ${TXT.home.wideWork ? workHTML(TXT.home.wideWork, -1) : ''}
         <div>
-          ${(C.reviews || []).map((r) => `<figure class="say reveal"><blockquote>“${esc(r.text)}”</blockquote><figcaption>${esc(r.by)}${r.via ? `, ${esc(r.via)}` : ''}</figcaption></figure>`).join('')}
-          <div class="giuli reveal"><p>Soy ${esc(C.brand.owner)}, creadora de este hermoso emprendimiento.</p><p>En Mareco estampamos y cosemos cada pedido en ${esc(C.contact.location.split(' · ')[0])}, por unidad o por mayor, y siempre con tu diseño.</p></div>
+          ${TXT.home.reviews.map((r) => `<figure class="say reveal"><blockquote>“${esc(r.text)}”</blockquote><figcaption>${esc(r.by)}${r.via ? `, ${esc(r.via)}` : ''}</figcaption></figure>`).join('')}
+          <div class="giuli reveal">${TXT.home.about.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
         </div>
       </div>
     </div></section>
     <section class="band band--marfil"><div class="wrap">${payHTML()}</div></section>`;
 
+  const SITE_TITLE = document.title;
+
   /* ================================ VISTAS ================================= */
   function viewHome() {
     return {
-      title: 'Mareco · Estampados y costuras',
+      title: SITE_TITLE,
       html: heroHTML() + catsHTML() + featsHTML() + customHTML() + promosHTML() + trustHTML(),
       mount() {
         mountCats(); mountFeats(); mountTry(); mountQty();
@@ -488,13 +498,13 @@
     return {
       title: 'Promos y combos · Mareco',
       html: `
-        ${phead({ title: 'Promos y combos', text: 'Kits armados y precios que bajan cuando sumás unidades.', crumbs: [['Inicio', '#/'], ['Promos y combos']] })}
+        ${phead({ title: esc(TXT.promos.title), text: esc(TXT.promos.text), crumbs: [['Inicio', '#/'], ['Promos y combos']] })}
         <section class="band band--marfil"><div class="wrap">${combosGrid()}${qtyHTML()}${perksHTML()}</div></section>
         <section class="band"><div class="wrap">
-          ${shead({ title: 'Precio por cantidad', text: 'Se aplica solo en el carrito. Para pedidos más grandes, escribinos.' })}
+          ${shead({ title: esc(TXT.promos.qtyTitle), text: esc(TXT.promos.qtyText) })}
           <div class="tlist">${PRODUCTS.filter((p) => p.tiers).map((p) => `
             <a class="trow reveal" href="#/producto/${p.id}">
-              <span class="trow__img ${stage(p.img)}">${thumbHTML(p)}</span><b>${esc(p.name)}</b>
+              <span class="trow__img ${p.img ? stage(p.img) : 'is-dark is-illus'}">${thumbHTML(p)}</span><b>${esc(p.name)}</b>
               <span class="trow__t">${p.tiers.map((t) => `<span><small>${t.min === 1 ? 'Por unidad' : `Desde ${t.min}`}</small>${money(t.price)}</span>`).join('')}</span>
             </a>`).join('')}</div>
         </div></section>`,
@@ -550,7 +560,7 @@
       title: `${catObj ? catObj.label : f.q ? f.q : 'Tienda'} · Mareco`,
       keepScroll: true,
       html: `
-        ${phead({ title, text: f.q ? '' : catObj ? esc(catObj.blurb) : 'Todo lo que hacemos en el taller. Casi todo se puede personalizar.', crumbs: [['Inicio', '#/'], ...(catObj ? [['Tienda', '#/productos'], [esc(catObj.label)]] : [['Tienda']])] })}
+        ${phead({ title, text: f.q ? '' : catObj ? esc(catObj.blurb) : esc(TXT.shop.text), crumbs: [['Inicio', '#/'], ...(catObj ? [['Tienda', '#/productos'], [esc(catObj.label)]] : [['Tienda']])] })}
         <div class="wrap shop">
           <nav class="shop__cats" aria-label="Categorías">
             <a href="${catalogLink(params, { cat: '', tipo: '' })}"${cur(!f.cat)}>Todo</a>
@@ -576,7 +586,7 @@
           </div>
           ${f.list.length ? `<div class="grid">${f.list.map((p) => card(p)).join('')}</div>`
             : `<div class="empty"><h2>No encontramos nada con eso</h2><p>Probá con otra palabra o contanos qué buscás: quizás lo podemos hacer.</p><div class="btns"><a class="btn" href="#/productos">Ver toda la tienda</a><a class="link" href="#/personalizados">Pedir un personalizado</a></div></div>`}
-          <aside class="nudge reveal"><h2>¿No está lo que imaginás?</h2><a class="btn btn--light" href="#/personalizados">Pedilo a medida</a></aside>
+          <aside class="nudge reveal"><h2>${esc(TXT.shop.nudge)}</h2><a class="btn btn--light" href="#/personalizados">Pedilo a medida</a></aside>
         </div>`,
       mount() {
         $('#priceForm').addEventListener('submit', (e) => {
@@ -593,12 +603,15 @@
   /* ------------------------------- Producto ------------------------------- */
   const shipList = (list) => `<ul class="ships">${list.map((s) => `<li><span>${esc(s.label)}<small>${esc(s.desc)}</small></span><b>${s.price ? money(s.price) : 'Gratis'}</b></li>`).join('')}</ul>`;
 
+  const payLine = [HAS_CUOTAS && `${N_CUOTAS} cuotas sin interés con tarjeta de crédito`, PCT && `${PCT}% menos pagando por transferencia o en efectivo al retirar`].filter(Boolean).join(' y ').replace(/^(\d+ cuotas)/, 'Hasta $1');
+
   function viewProduct(m) {
     const p = byId[m[1]];
     if (!p) return viewNotFound();
     const cat = catById[p.cat];
-    const quote = isQuote(p);
+    const quote = isQuote(p), sold = isSold(p), noBuy = quote || sold;
     const pre = prefill && prefill.id === p.id ? prefill : null; prefill = null;
+    if (pre && !(p.colors || []).includes(pre.color)) pre.color = null;
     const state = {
       variant: p.variants ? p.variants[0].label : null,
       color: pre ? pre.color : p.colors && p.colors.length === 1 ? p.colors[0] : null,
@@ -612,18 +625,20 @@
 
     const optionsHTML = () => `
       ${p.variants ? `<div class="opt"><div class="opt__label">Formato <em id="lblVariant">${esc(state.variant)}</em></div><div class="swatches" role="group" aria-label="Formato" data-opt="variant">${p.variants.map((v) => `<button type="button" class="sw${v.label === state.variant ? ' is-on' : ''}" aria-pressed="${v.label === state.variant}" data-val="${esc(v.label)}">${esc(v.label)}</button>`).join('')}</div></div>` : ''}
-      ${p.colors ? `<div class="opt"><div class="opt__label">Color <em id="lblColor">${esc(state.color || '')}</em></div><div class="swatches" role="group" aria-label="Color" data-opt="color">${p.colors.map((c) => `<button type="button" class="sw${c === state.color ? ' is-on' : ''}" aria-pressed="${c === state.color}" data-val="${esc(c)}"><span class="sw__dot" style="background:${COLOR_DOTS[c] || '#999'}"></span>${esc(c)}</button>`).join('')}</div></div>` : ''}
+      ${p.colors ? `<div class="opt"><div class="opt__label">Color <em id="lblColor">${esc(state.color || '')}</em></div><div class="swatches" role="group" aria-label="Color" data-opt="color">${p.colors.map((c) => `<button type="button" class="sw${c === state.color ? ' is-on' : ''}" aria-pressed="${c === state.color}" data-val="${esc(c)}"><span class="sw__dot" style="background:${COLOR_DOTS[c] || 'conic-gradient(#9276c4,#e9b4c8,#7fb2d9,#f3f0eb,#9276c4)'}"></span>${esc(c)}</button>`).join('')}</div></div>` : ''}
       ${p.sizes ? `<div class="opt"><div class="opt__label">Talle <em id="lblSize"></em></div><div class="swatches" role="group" aria-label="Talle" data-opt="size">${p.sizes.map((s) => `<button type="button" class="sw sw--s" aria-pressed="false" data-val="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>` : ''}
       ${p.custom ? `<div class="opt"><div class="opt__label">Personalización <em>opcional, también por WhatsApp</em></div><div class="form-grid">${p.custom.map((f) => `
           <label class="field ${f.type === 'textarea' || p.custom.length === 1 ? 'full' : ''}"><span>${esc(f.label)}</span>
             ${f.type === 'textarea' ? `<textarea class="textarea" data-custom="${f.id}" maxlength="400" placeholder="${esc(f.placeholder || '')}"></textarea>` : `<input class="input" data-custom="${f.id}" maxlength="${f.max || 60}" value="${esc((pre && pre.custom[f.id]) || '')}" placeholder="${esc(f.placeholder || '')}"${f.inputmode ? ` inputmode="${f.inputmode}"` : ''}>`}
           </label>`).join('')}</div></div>` : ''}
-      ${p.tiers ? `<table class="tiers" id="tiers"><thead><tr><th scope="col">Cantidad</th><th scope="col">Cada uno</th><th scope="col">Transferencia</th></tr></thead><tbody>${p.tiers.map((t, i) => {
+      ${p.tiers ? `<table class="tiers" id="tiers"><thead><tr><th scope="col">Cantidad</th><th scope="col">Cada uno</th>${PCT ? '<th scope="col">Transferencia</th>' : ''}</tr></thead><tbody>${p.tiers.map((t, i) => {
           const next = p.tiers[i + 1];
-          return `<tr data-min="${t.min}"><td>${next ? `${t.min} a ${next.min - 1}` : `${t.min} o más`}</td><td>${money(t.price)}</td><td>${money(withDisc(t.price))}</td></tr>`;
+          return `<tr data-min="${t.min}"><td>${next ? (next.min - 1 > t.min ? `${t.min} a ${next.min - 1}` : t.min) : `${t.min} o más`}</td><td>${money(t.price)}</td>${PCT ? `<td>${money(withDisc(t.price))}</td>` : ''}</tr>`;
         }).join('')}</tbody></table>` : ''}`;
 
-    const buyHTML = () => (quote ? `
+    const buyHTML = () => (sold ? `
+      <a class="btn btn--lg btn--block" href="${askStock(p)}" target="_blank" rel="noopener">Avisame cuando vuelva</a>
+      <p class="pinfo__small">Está agotado por ahora. Escribinos por WhatsApp y te avisamos.</p>` : quote ? `
       <a class="btn btn--lg btn--block" href="${askQuote(p)}" target="_blank" rel="noopener">Pedir cotización por WhatsApp</a>
       <p class="pinfo__small">Contanos medida, cantidad y diseño. Te respondemos con precio y tiempos.</p>` : `
       <form id="buyForm" novalidate>
@@ -653,7 +668,7 @@
             <div class="pinfo">
               <h1>${esc(p.name)}</h1>
               <div class="pinfo__price" id="pPrice">${priceBlock(p, { big: true })}</div>
-              ${quote ? '' : '<p class="pinfo__pay"><span id="pCuotas"></span><span id="pTransfer"></span></p>'}
+              ${noBuy ? '' : '<p class="pinfo__pay"><span id="pCuotas"></span><span id="pTransfer"></span></p>'}
               <p class="pinfo__desc">${esc(p.desc)}</p>
               ${buyHTML()}
               <div class="acc">
@@ -662,17 +677,16 @@
                   <form class="cp" id="shipForm"><input class="input" id="cpInput" inputmode="numeric" maxlength="4" placeholder="Código postal, ej: 1611" aria-label="Código postal"><button class="btn btn--line">Calcular</button></form>
                   <div id="shipRes" role="status">${shipList(C.shipping)}</div>${C.freeShippingFrom ? `<p>Envío gratis en compras desde ${money(C.freeShippingFrom)}.</p>` : ''}</div></details>
                 <details><summary>Medios de pago${icon('plus')}</summary><div class="acc__body">
-                  <p>Hasta ${N_CUOTAS} cuotas sin interés con tarjeta de crédito y ${PCT}% menos pagando por transferencia o en efectivo al retirar.</p>${payBadges(ALL_PAY)}</div></details>
+                  ${payLine ? `<p>${payLine}</p>` : ''}${payBadges(ALL_PAY)}</div></details>
                 <details><summary>Cambios y devoluciones${icon('plus')}</summary><div class="acc__body"><ul>
-                  <li>Los personalizados se hacen a pedido según tus indicaciones, por eso no tienen cambio salvo falla de fabricación.</li>
-                  <li>Sin personalizar: tenés 10 días corridos desde que lo recibís para arrepentirte de la compra.</li>
+                  ${TXT.returns.map((t) => `<li>${esc(t)}</li>`).join('')}
                   <li>Podés iniciar la solicitud desde el <a href="#/arrepentimiento">Botón de arrepentimiento</a>.</li>
                 </ul></div></details>
               </div>
             </div>
           </div>
         </div>
-        ${quote ? '' : `<div class="sticky" id="stickyBuy"><span><b>${esc(p.name)}</b><span id="stickyPrice"></span></span><button class="btn" id="stickyBtn" type="button">Agregar</button></div>`}
+        ${noBuy ? '' : `<div class="sticky" id="stickyBuy"><span><b>${esc(p.name)}</b><span id="stickyPrice"></span></span><button class="btn" id="stickyBtn" type="button">Agregar</button></div>`}
         <section class="band"><div class="wrap">
           ${shead({ title: 'También te puede gustar' })}
           <div class="grid">${related.map((r) => card(r)).join('')}</div>
@@ -695,7 +709,7 @@
             ? shipList(shippingOptionsFor(cp)) + '<p>Son costos de referencia. Te confirmamos el valor final por WhatsApp.</p>'
             : '<p class="field__err">El código postal tiene 4 números.</p>';
         });
-        if (quote) return;
+        if (noBuy) return;
 
         const form = $('#buyForm');
         const qtyEl = $('#qty');
@@ -704,8 +718,8 @@
           const u = p.tiers ? tierPrice(p, state.qty) : unitPrice(p, state.variant, state.qty);
           const total = u * state.qty;
           $('#pPrice').innerHTML = priceBlock(p, { big: true, unit: u }) + (state.qty > 1 ? `<span class="price__note">${money(total)} en total</span>` : '');
-          $('#pCuotas').innerHTML = total >= 6000 ? `${N_CUOTAS} cuotas sin interés de <b>${money(total / N_CUOTAS)}</b>` : 'Todas las tarjetas y Mercado Pago';
-          $('#pTransfer').innerHTML = `<b>${money(withDisc(total))}</b> por transferencia o efectivo`;
+          $('#pCuotas').innerHTML = HAS_CUOTAS && total >= 6000 ? `${N_CUOTAS} cuotas sin interés de <b>${money(total / N_CUOTAS)}</b>` : 'Todas las tarjetas y Mercado Pago';
+          $('#pTransfer').innerHTML = !PCT ? '' : `<b>${money(withDisc(total))}</b> por transferencia o efectivo`;
           $('#stickyPrice').textContent = money(total);
           $$('#tiers tr[data-min]').forEach((tr, i, all) => {
             const lo = +tr.dataset.min, hi = all[i + 1] ? +all[i + 1].dataset.min : Infinity;
@@ -794,7 +808,7 @@
           ${t.discount ? `<div class="totals__row totals__row--disc"><span>Descuento ${esc(t.pay.label.toLowerCase())} (${PCT}%)</span><b>−${money(t.discount)}</b></div>` : ''}
           <div class="totals__row"><span>Envío${t.ship ? ` · ${esc(t.ship.label)}` : ''}</span><b>${t.ship ? (t.shipCost ? money(t.shipCost) : 'Gratis') : 'A elegir'}</b></div>
           <div class="totals__row totals__row--total"><span>Total</span><b>${money(t.total)}</b></div>
-          ${t.pay && t.pay.cuotas ? `<div class="totals__row"><span>o ${N_CUOTAS} cuotas sin interés de</span><b>${money(t.total / N_CUOTAS)}</b></div>` : ''}
+          ${HAS_CUOTAS && t.pay && t.pay.cuotas ? `<div class="totals__row"><span>o ${N_CUOTAS} cuotas sin interés de</span><b>${money(t.total / N_CUOTAS)}</b></div>` : ''}
         </div>
         <div class="secure">${icon('shield')}<span>Tus datos solo se usan para coordinar tu pedido. Los pagos con tarjeta se procesan en Mercado Pago: nunca te pedimos datos de tarjeta en esta web.</span></div>
       </div>`;
@@ -808,8 +822,10 @@
     const v = (k) => esc(d[k] || '');
     const groups = [];
     C.payments.methods.forEach((m) => { let g = groups.find((x) => x.name === m.group); if (!g) groups.push((g = { name: m.group, items: [] })); g.items.push(m); });
-    const shipSel = d.ship || 'retiro';
-    const paySel = d.pay || 'transferencia';
+    // Lo elegido la última vez puede estar desactivado hoy: en ese caso, la primera opción.
+    const pick = (list, id) => (list.find((x) => x.id === id) || list[0] || {}).id;
+    const shipSel = pick(C.shipping, d.ship);
+    const paySel = pick(C.payments.methods, d.pay);
     return {
       title: 'Finalizar compra · Mareco',
       keepScroll: true,
@@ -862,7 +878,7 @@
                       <input type="radio" name="pay" value="${m.id}"${m.id === paySel ? ' checked' : ''}>
                       <span class="optcard__radio"></span>
                       <span>
-                        <span class="optcard__title">${esc(m.label)} ${m.discount ? `<span class="tag">${PCT}% OFF</span>` : ''}${m.cuotas ? `<span class="tag tag--line">${N_CUOTAS} cuotas s/interés</span>` : ''}</span>
+                        <span class="optcard__title">${esc(m.label)} ${PCT && m.discount ? `<span class="tag">${PCT}% OFF</span>` : ''}${HAS_CUOTAS && m.cuotas ? `<span class="tag tag--line">${N_CUOTAS} cuotas s/interés</span>` : ''}</span>
                         <span class="optcard__desc">${esc(m.desc)}${m.pickupOnly ? ' <b>(solo con retiro)</b>' : ''}</span>
                         ${payBadges(m.badges)}
                       </span>
@@ -872,7 +888,7 @@
               </div>
               <div class="cbox">
                 <label class="field"><span>Notas del pedido <small>(opcional)</small></span><textarea class="textarea" name="notas" placeholder="Ej: fecha en la que lo necesitás, detalles del diseño, horario de entrega…">${v('notas')}</textarea></label>
-                <div class="notice" style="margin-top:16px">${icon('whatsapp')}<span>Al confirmar, generamos tu número de pedido y lo enviás por WhatsApp para que Giuli lo confirme y te pase los datos de pago. ¡No se cobra nada en esta web!</span></div>
+                <div class="notice" style="margin-top:16px">${icon('whatsapp')}<span>Al confirmar, generamos tu número de pedido y lo enviás por WhatsApp para que ${esc(C.brand.owner)} lo confirme y te pase los datos de pago. ¡No se cobra nada en esta web!</span></div>
                 <p class="field__err" id="coErr" style="margin-top:14px"></p>
                 <button class="btn btn--lg btn--block" type="submit" style="margin-top:12px">Confirmar pedido ${icon('arrowRight')}</button>
               </div>
@@ -892,7 +908,7 @@
             const dis = s.zone === 'moto' && !motoOk;
             el.classList.toggle('is-disabled', dis);
             const inp = $('input', el); inp.disabled = dis;
-            if (dis && inp.checked) { inp.checked = false; $('#shipOpts input[value="correo-domicilio"]').checked = true; }
+            if (dis && inp.checked) { inp.checked = false; const alt = $('#shipOpts input:not(:disabled):not([value="' + s.id + '"])'); if (alt) alt.checked = true; }
             $(`[data-ship-price="${s.id}"]`).innerHTML = dis ? '<small>Fuera de zona</small>' : (shippingCost(s, Cart.subtotal()) ? money(shippingCost(s, Cart.subtotal())) : 'Gratis');
           });
           const ship = new FormData(form).get('ship');
@@ -901,12 +917,12 @@
           // efectivo solo con retiro
           $$('#payOpts .optcard').forEach((el) => {
             const m = C.payments.methods.find((x) => x.id === el.dataset.pay);
-            const dis = !!m.pickupOnly && ship !== 'retiro';
+            const dis = !!m.pickupOnly && !(shipObj && !shipObj.needsAddress);
             el.classList.toggle('is-disabled', dis);
             const inp = $('input', el); inp.disabled = dis;
-            if (dis && inp.checked) { inp.checked = false; $('#payOpts input[value="transferencia"]').checked = true; }
+            if (dis && inp.checked) { inp.checked = false; const alt = $$('#payOpts input').find((x) => !C.payments.methods.find((y) => y.id === x.value).pickupOnly); if (alt) alt.checked = true; }
             const t = computeTotals(ship, m.id);
-            $(`[data-pay-price="${m.id}"]`).innerHTML = `${money(t.total)}${m.discount ? `<small>ahorrás ${money(t.discount)}</small>` : m.cuotas ? `<small>${N_CUOTAS} x ${money(t.total / N_CUOTAS)}</small>` : ''}`;
+            $(`[data-pay-price="${m.id}"]`).innerHTML = `${money(t.total)}${t.discount ? `<small>ahorrás ${money(t.discount)}</small>` : HAS_CUOTAS && m.cuotas ? `<small>${N_CUOTAS} x ${money(t.total / N_CUOTAS)}</small>` : ''}`;
           });
           const pay = new FormData(form).get('pay');
           $('#summary').innerHTML = summaryHTML(computeTotals(ship, pay));
@@ -970,6 +986,7 @@
   }
 
   /* ------------------------- Pedido / confirmación ------------------------ */
+  const pctOf = (o) => Math.round((o.discount / o.subtotal) * 100); // el pedido conserva el descuento del día en que se hizo
   function orderMessage(o) {
     const c = o.customer;
     const L = [];
@@ -982,7 +999,7 @@
     });
     L.push('');
     L.push(`Subtotal: ${money(o.subtotal)}`);
-    if (o.discount) L.push(`Descuento ${o.payment.label} (${PCT}%): −${money(o.discount)}`);
+    if (o.discount) L.push(`Descuento ${o.payment.label} (${pctOf(o)}%): −${money(o.discount)}`);
     L.push(`Envío: ${o.shipping.label} — ${o.shipping.cost ? money(o.shipping.cost) : 'sin cargo'}`);
     L.push(`*TOTAL: ${money(o.total)}*`);
     L.push('');
@@ -1000,19 +1017,19 @@
   function payInstructions(o) {
     const b = C.payments.bank;
     const amount = `<b>${money(o.total)}</b>`;
-    // Mientras los datos bancarios de config.js no estén cargados, no se muestran datos ficticios al cliente.
-    const bankReady = b.alias && !/COMPLETAR/i.test(b.alias + b.titular) && !/^0+$/.test(b.cbu);
+    // Sin alias ni CBU cargados, los datos se pasan por WhatsApp.
+    const bankReady = b.alias || b.cbu;
     const bankRows = bankReady
-      ? `<div class="bank">${copyRow('Alias', b.alias)}${copyRow('CBU / CVU', b.cbu)}${copyRow('Titular', b.titular)}${copyRow('Banco', b.banco)}${b.cuit ? copyRow('CUIT', b.cuit) : ''}${copyRow('Monto', money(o.total))}</div>`
+      ? `<div class="bank">${[['Alias', b.alias], ['CBU / CVU', b.cbu], ['Titular', b.titular], ['Banco', b.banco], ['CUIT', b.cuit]].filter(([, x]) => x).map(([l, x]) => copyRow(l, x)).join('')}${copyRow('Monto', money(o.total))}</div>`
       : `<p class="muted">Te pasamos el alias y CBU por WhatsApp apenas recibimos tu pedido.</p>`;
     const mpBtn = C.payments.mercadoPagoLink ? `<a class="btn" href="${esc(C.payments.mercadoPagoLink)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>` : '';
     switch (o.payment.id) {
       case 'transferencia':
-        return `<p>Transferí ${amount} (ya tiene el ${PCT}% OFF aplicado)${bankReady ? ' a esta cuenta y mandanos el comprobante por WhatsApp:' : ' y mandanos el comprobante por WhatsApp.'}</p>${bankRows}`;
+        return `<p>Transferí ${amount}${o.discount ? ' (ya tiene el descuento aplicado)' : ''}${bankReady ? ' a esta cuenta y mandanos el comprobante por WhatsApp:' : ' y mandanos el comprobante por WhatsApp.'}</p>${bankRows}`;
       case 'efectivo-local':
-        return `<p>Pagás ${amount} en efectivo cuando retirás tu pedido en Don Torcuato. Te escribimos para coordinar día y horario.</p>`;
+        return `<p>Pagás ${amount} en efectivo cuando retirás tu pedido en ${esc(C.contact.place)}. Te escribimos para coordinar día y horario.</p>`;
       case 'mercadopago': case 'credito': case 'debito':
-        return `<p>Te enviamos por WhatsApp el <b>link de pago de Mercado Pago</b> por ${amount}. Podés pagar con tarjeta de crédito (hasta ${N_CUOTAS} cuotas sin interés), débito, dinero en cuenta o Cuotas sin Tarjeta.</p>${mpBtn ? `<div class="btn-row">${mpBtn}</div>` : ''}`;
+        return `<p>Te enviamos por WhatsApp el <b>link de pago de Mercado Pago</b> por ${amount}. Podés pagar con tarjeta de crédito${HAS_CUOTAS ? ` (hasta ${N_CUOTAS} cuotas sin interés)` : ''}, débito, dinero en cuenta o Cuotas sin Tarjeta.</p>${mpBtn ? `<div class="btn-row">${mpBtn}</div>` : ''}`;
       case 'modo': case 'cuentadni':
         return `<p>Te enviamos el <b>QR de pago</b> por WhatsApp para que pagues ${amount} desde ${o.payment.id === 'modo' ? 'la app de tu banco con MODO' : 'Cuenta DNI'}.${bankReady ? ' También podés transferir al alias:' : ''}</p>${bankReady ? bankRows : ''}`;
       case 'cupon':
@@ -1041,7 +1058,7 @@
           <div class="csteps">
             <div class="cstep"><span class="cstep__n">1</span><div>
               <h3>Enviá tu pedido por WhatsApp</h3>
-              <p>Así Giuli lo recibe con todos los detalles y te confirma stock, diseño y tiempos.</p>
+              <p>Así ${esc(C.brand.owner)} lo recibe con todos los detalles y te confirma stock, diseño y tiempos.</p>
               <div class="btn-row"><a class="btn btn--wa btn--lg" href="${WA(msg)}" target="_blank" rel="noopener">${icon('whatsapp')} Enviar pedido por WhatsApp</a>
               <a class="btn btn--line" href="${MAIL(`Pedido ${o.id} — Store Mareco`, msg.replace(/\*/g, ''))}">${icon('mail')} Enviar por email</a></div>
             </div></div>
@@ -1064,7 +1081,7 @@
               </div>`).join('')}
             <div class="totals" style="margin-top:16px">
               <div class="totals__row"><span>Subtotal</span><b>${money(o.subtotal)}</b></div>
-              ${o.discount ? `<div class="totals__row totals__row--disc"><span>Descuento (${PCT}%)</span><b>−${money(o.discount)}</b></div>` : ''}
+              ${o.discount ? `<div class="totals__row totals__row--disc"><span>Descuento (${pctOf(o)}%)</span><b>−${money(o.discount)}</b></div>` : ''}
               <div class="totals__row"><span>Envío · ${esc(o.shipping.label)}</span><b>${o.shipping.cost ? money(o.shipping.cost) : 'Gratis'}</b></div>
               <div class="totals__row totals__row--total"><span>Total</span><b>${money(o.total)}</b></div>
             </div>
@@ -1107,29 +1124,19 @@
 
   /* ---------------------------- Personalizados ---------------------------- */
   function viewCustom() {
-    const uses = [
-      ['Remeras', '#/producto/remera-tu-diseno', 'assets/img/urbana/remera-orgullo-argentino.webp'],
-      ['Buzos y camperas', '#/producto/buzo-personalizado', null, 'hoodie'],
-      ['Para tu equipo', '#/producto/conjunto-equipo', null, 'jersey'],
-      ['Tote bags', '#/producto/tote-personalizada', 'assets/img/bolsas/tote-salchicha.webp'],
-      ['Stickers', '#/producto/stickers-personalizados', 'assets/img/stickers/sticker-mareco.webp'],
-      ['Ropa de cama', '#/productos?cat=sublimacion&tipo=Ropa+de+cama', null, 'pillow'],
-      ['Delantales', '#/producto/delantal-parrillero', 'assets/img/lifestyle/delantal-cliente.webp'],
-      ['Planchas DTF', '#/producto/dtf-textil', 'assets/img/personalizados/dtf-aplicacion.webp'],
-    ];
     return {
       title: 'Personalizados · Mareco',
       html: `
         <section class="band band--grafito"><div class="wrap">${tryHTML('h1')}${stepsThread}${stepsHTML()}</div></section>
         <section class="band"><div class="wrap">
-          ${shead({ title: 'Qué podemos personalizar', right: `<a class="link" href="${C.contact.catalogUrl}" target="_blank" rel="noopener">Ver catálogo completo</a>` })}
-          <div class="uses">${uses.map(([t, href, src, il]) => `<a class="use reveal" href="${href}"><span class="shot ${src ? stage(src) : 'is-dark is-illus'}">${src ? img(src) : ILLUS[il]}</span><b>${t}</b></a>`).join('')}</div>
+          ${shead({ title: esc(TXT.custom.usesTitle), right: C.contact.catalogUrl ? `<a class="link" href="${esc(C.contact.catalogUrl)}" target="_blank" rel="noopener">Ver catálogo completo</a>` : '' })}
+          <div class="uses">${TXT.custom.uses.map((u) => `<a class="use reveal" href="${esc(u.href)}"><span class="shot ${u.photo ? stage(u.photo) : 'is-dark is-illus'}">${u.photo ? img(u.photo) : ILLUS[u.illus] || ''}</span><b>${esc(u.label)}</b></a>`).join('')}</div>
         </div></section>
         <section class="band band--marfil"><div class="wrap two-col">
-          <div class="reveal"><h2>Contanos qué necesitás</h2><p>Completá el formulario y te respondemos por WhatsApp con precio, tiempos y una prueba de diseño.</p><p>Producción estimada: ${esc(C.productionTime)} desde que aprobás el diseño. Hacemos pedidos por unidad y por mayor.</p></div>
+          <div class="reveal"><h2>${esc(TXT.custom.form.title)}</h2><p>${esc(TXT.custom.form.text)}</p><p>${esc(TXT.custom.form.note)}</p></div>
           <form class="cbox reveal" id="quoteForm" novalidate>
             <div class="form-grid">
-              <label class="field"><span>Producto *</span><select class="select" name="producto" required>${['Remeras', 'Buzos', 'Camperas', 'Ropa deportiva / equipos', 'Tote bags / bolsas', 'Stickers / UV / escolares', 'Ropa de cama', 'Delantales', 'DTF textil', 'Pack cumpleaños', 'Otro'].map((o) => `<option>${o}</option>`).join('')}</select></label>
+              <label class="field"><span>Producto *</span><select class="select" name="producto" required>${TXT.custom.form.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>
               <label class="field"><span>Cantidad *</span><input class="input" name="cantidad" type="number" min="1" value="1" required></label>
               <label class="field"><span>Colores / talles</span><input class="input" name="talles" placeholder="Ej: 3 negras M, 2 blancas L"></label>
               <label class="field"><span>¿Para cuándo lo necesitás?</span><input class="input" name="fecha" type="date"></label>
@@ -1161,31 +1168,15 @@
 
   /* ----------------------------- Cómo comprar ----------------------------- */
   function viewHowTo() {
-    const steps = [
-      ['search', 'Elegí tus productos', 'Navegá por categorías o buscá lo que necesitás.'],
-      ['brush', 'Personalizalo', 'Elegí talle, color y contanos tu diseño. La imagen la mandás por WhatsApp.'],
-      ['bag', 'Agregalo al carrito', 'Sumá todo lo que quieras. Los precios por cantidad se aplican solos.'],
-      ['card', 'Elegí envío y pago', `Retiro gratis, moto o correo. ${PCT}% OFF con transferencia.`],
-      ['whatsapp', 'Confirmá por WhatsApp', 'Te enviamos los datos de pago y la prueba de diseño.'],
-    ];
-    const faqs = [
-      ['¿Cuánto tarda un pedido personalizado?', `Entre ${C.productionTime} desde que aprobás el diseño y se acredita el pago. Para fechas especiales (cumpleaños, Navidad, egresados) avisanos con tiempo.`],
-      ['¿Qué medios de pago aceptan?', `Mercado Pago, tarjetas de crédito (hasta ${N_CUOTAS} cuotas sin interés) y débito, MODO, Cuenta DNI, transferencia o depósito (${PCT}% OFF), Rapipago, Pago Fácil, efectivo al retirar y PayPal para compras desde el exterior.`],
-      ['¿Hacen envíos?', `Sí, a todo el país por Correo Argentino y Andreani. En Zona Norte del GBA tenemos moto mensajería y también podés retirar sin cargo en Don Torcuato.${C.freeShippingFrom ? ` Envío gratis en compras desde ${money(C.freeShippingFrom)}.` : ''}`],
-      ['¿Venden por mayor?', 'Sí. Stickers, bolsas de lienzo y friselina, remeras para equipos, souvenirs y DTF tienen precio por cantidad. Para pedidos grandes pedinos cotización.'],
-      ['¿Puedo mandar mi propio diseño?', 'Claro. Mandanos la imagen en la mejor calidad posible por WhatsApp o email. Si no tenés diseño, lo armamos con vos.'],
-      ['¿Tienen cambios?', 'Los productos personalizados se hacen a pedido, por eso no tienen cambio salvo falla. Si un producto llega con falla, lo solucionamos.'],
-      ['¿Cómo me arrepiento de una compra?', 'Para productos no personalizados tenés 10 días corridos desde que lo recibís. Usá el Botón de arrepentimiento al pie de la página.'],
-    ];
     return {
       title: 'Cómo comprar · Mareco',
       html: `
-        ${phead({ title: 'Cómo comprar', text: 'Elegís en la web, coordinamos por WhatsApp y te llega listo para usar.', crumbs: [['Inicio', '#/'], ['Cómo comprar']] })}
-        <section class="band band--tight"><div class="wrap"><ol class="howto">${steps.map(([, t, s]) => `<li class="reveal"><h2>${t}</h2><p>${s}</p></li>`).join('')}</ol></div></section>
+        ${phead({ title: esc(TXT.howTo.title), text: esc(TXT.howTo.text), crumbs: [['Inicio', '#/'], ['Cómo comprar']] })}
+        <section class="band band--tight"><div class="wrap"><ol class="howto">${TXT.howTo.steps.map((s) => `<li class="reveal"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></li>`).join('')}</ol></div></section>
         <section class="band band--marfil"><div class="wrap">${payHTML()}</div></section>
         <section class="band"><div class="wrap two-col">
-          <div class="reveal"><h2>Preguntas frecuentes</h2><p>Si te queda otra duda, escribinos y lo vemos.</p><a class="btn btn--light" href="${WA('¡Hola Mareco! Tengo una consulta')}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
-          <div class="acc acc--faq">${faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}${icon('plus')}</summary><div class="acc__body"><p>${a}</p></div></details>`).join('')}</div>
+          <div class="reveal"><h2>${esc(TXT.howTo.faqTitle)}</h2><p>${esc(TXT.howTo.faqText)}</p><a class="btn btn--light" href="${WA('¡Hola Mareco! Tengo una consulta')}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+          <div class="acc acc--faq">${TXT.howTo.faqs.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.question)}${icon('plus')}</summary><div class="acc__body"><p>${esc(f.answer)}</p></div></details>`).join('')}</div>
         </div></section>`,
     };
   }
@@ -1195,14 +1186,14 @@
     return {
       title: 'Contacto · Mareco',
       html: `
-        <section class="phead"><div class="wrap"><nav class="crumbs"><a href="#/">Inicio</a><span>Contacto</span></nav><h1>Contacto</h1><p>Te respondemos por WhatsApp, email o Instagram. ¡Escribinos!</p></div></section>
+        <section class="phead"><div class="wrap"><nav class="crumbs"><a href="#/">Inicio</a><span>Contacto</span></nav><h1>${esc(TXT.contact.title)}</h1><p>${esc(TXT.contact.text)}</p></div></section>
         <section class="band band--tight"><div class="wrap two-col">
           <div style="display:grid;gap:14px">
             <a class="ccard" href="${WA('¡Hola Mareco!')}" target="_blank" rel="noopener"><span class="ccard__icon ccard__icon--wa">${icon('whatsapp')}</span><div><b>WhatsApp</b><span>${esc(C.contact.whatsappDisplay)}</span></div></a>
             <a class="ccard" href="mailto:${C.contact.email}"><span class="ccard__icon">${icon('mail')}</span><div><b>Email</b><span>${esc(C.contact.email)}</span></div></a>
             <a class="ccard" href="${C.contact.instagramUrl}" target="_blank" rel="noopener"><span class="ccard__icon">${icon('instagram')}</span><div><b>Instagram</b><span>@${esc(C.contact.instagram)}</span></div></a>
             <div class="ccard"><span class="ccard__icon">${icon('pin')}</span><div><b>Retiro de pedidos</b><span>${esc(C.contact.location)} · ${esc(C.contact.hours)}</span></div></div>
-            <div class="map"><iframe title="Mapa de Don Torcuato" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(C.contact.mapQuery)}&output=embed"></iframe></div>
+            <div class="map"><iframe title="Mapa de ${esc(C.contact.place)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(C.contact.mapQuery)}&output=embed"></iframe></div>
           </div>
           <form class="cbox" id="contactForm" novalidate>
             <h2 class="cbox__t">Dejanos tu mensaje</h2>
@@ -1366,7 +1357,7 @@
 
     $('#headerLogo').innerHTML = logo('compacto');
     $('#mega').innerHTML = `<div class="wrap mega__in">${CATS.map((c) => `
-      <a class="mega__item" href="#/productos?cat=${c.id}"><span class="shot ${stage(c.img)}">${img(c.img)}</span><b>${esc(c.label)}</b><span>${esc(c.line)}</span></a>`).join('')}</div>`;
+      <a class="mega__item" href="#/productos?cat=${c.id}"><span class="shot ${stage(c.img)}">${c.img ? img(c.img) : ''}</span><b>${esc(c.label)}</b><span>${esc(c.line)}</span></a>`).join('')}</div>`;
 
     $('#mobileMenuBody').innerHTML = `
       <nav class="mmenu__main" aria-label="Menú">${[...CATS.map((c) => [c.label, `#/productos?cat=${c.id}`]), ['Promos y combos', '#/promos'], ['Personalizados', '#/personalizados']].map(([t, h], i) => `<a href="${h}" style="--i:${i}" data-close-drawer>${esc(t)}</a>`).join('')}</nav>
@@ -1398,7 +1389,7 @@
   function initSearch() {
     const form = $('#searchForm'), input = $('#searchInput'), box = $('#searchSuggest');
     let active = -1;
-    const base = () => `<div class="chips">${['Remeras', 'Tote bags', 'Stickers', 'Escolares', 'Delantal'].map((t) => `<a class="chip" href="#/productos?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>`;
+    const base = () => `<div class="chips">${TXT.shop.searchChips.map((t) => `<a class="chip" href="#/productos?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>`;
     function show() {
       const q = input.value.trim();
       active = -1;
@@ -1514,7 +1505,7 @@
 
     // Sincronizar carrito entre pestañas
     window.addEventListener('storage', (e) => {
-      if (e.key === KEYS.cart) { Cart.items = store.get(KEYS.cart, []).filter((i) => byId[i.id]); updateHeader(); renderDrawer(); }
+      if (e.key === KEYS.cart) { Cart.items = loadCart(); updateHeader(); renderDrawer(); }
       if (e.key === KEYS.favs) { Favs.set = new Set(store.get(KEYS.favs, [])); updateHeader(); }
     });
 

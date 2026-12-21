@@ -1,0 +1,36 @@
+{
+  "visible": true,
+  "name": "Funda de almohada personalizada",
+  "category": "content/categories/sublimacion.json",
+  "type": "Ropa de cama",
+  "price": 14900,
+  "illustration": "pillow",
+  "featured": false,
+  "isNew": true,
+  "description": "Fundas con tu frase, foto o diseño. Para regalar o para dormir con estilo.",
+  "details": [
+    "Tela suave",
+    "Estampa resistente al lavado",
+    "Diseño a elección"
+  ],
+  "variants": [
+    {
+      "label": "1 funda (70 × 50 cm)",
+      "price": 14900
+    },
+    {
+      "label": "Par de fundas",
+      "price": 26900
+    }
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 290
+}

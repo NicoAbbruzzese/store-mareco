@@ -1,0 +1,35 @@
+{
+  "visible": true,
+  "name": "Kit mascota",
+  "parts": [
+    {
+      "product": "content/products/tote-mascota.json",
+      "quantity": 1
+    },
+    {
+      "product": "content/products/fotos-polaroid.json",
+      "quantity": 1
+    }
+  ],
+  "photos": [
+    "assets/img/bolsas/tote-gato.webp",
+    "assets/img/accesorios/polaroid.webp"
+  ],
+  "description": "Su foto en grande en una tote bag y diez fotos más para la heladera.",
+  "details": [
+    "1 tote bag con la foto de tu mascota",
+    "10 fotos estilo Polaroid",
+    "Mandás las fotos por WhatsApp"
+  ],
+  "customFields": [
+    {
+      "id": "mascota",
+      "label": "Nombre de tu mascota (opcional)",
+      "placeholder": "Ej: Firulais",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 20
+    }
+  ],
+  "order": 380
+}

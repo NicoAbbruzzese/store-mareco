@@ -1,0 +1,44 @@
+{
+  "visible": true,
+  "name": "Stickers UV para termos y botellas",
+  "category": "content/categories/dtf-uv.json",
+  "alsoIn": [
+    "content/categories/stickers.json"
+  ],
+  "type": "Stickers UV",
+  "price": 2500,
+  "photo": "assets/img/stickers/sticker-uv.webp",
+  "featured": false,
+  "isNew": true,
+  "description": "Stickers UV DTF con relieve brillante: se pegan sobre vidrio, metal, plástico y madera. Resisten el lavado.",
+  "details": [
+    "Efecto relieve",
+    "Resisten agua y lavado",
+    "Para termos, vasos, celulares, cuadernos"
+  ],
+  "tiers": [
+    {
+      "min": 1,
+      "price": 2500
+    },
+    {
+      "min": 10,
+      "price": 2100
+    },
+    {
+      "min": 30,
+      "price": 1800
+    }
+  ],
+  "unit": "c/u",
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 160
+}

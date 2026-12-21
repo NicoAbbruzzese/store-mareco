@@ -1,0 +1,41 @@
+{
+  "visible": true,
+  "name": "Bolsas de lienzo con tu logo (por mayor)",
+  "category": "content/categories/costura.json",
+  "type": "Bolsas",
+  "price": 9900,
+  "photo": "assets/img/bolsas/bolsas-lienzo.webp",
+  "featured": false,
+  "isNew": false,
+  "description": "Bolsas de lienzo con el logo de tu emprendimiento, evento o empresa. Por unidad o por mayor.",
+  "details": [
+    "1 a 9 u.: precio unitario",
+    "10+ y 50+ u.: precio mayorista",
+    "Estampa a 1 o más colores"
+  ],
+  "tiers": [
+    {
+      "min": 1,
+      "price": 9900
+    },
+    {
+      "min": 10,
+      "price": 8500
+    },
+    {
+      "min": 50,
+      "price": 7200
+    }
+  ],
+  "unit": "c/u",
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 230
+}

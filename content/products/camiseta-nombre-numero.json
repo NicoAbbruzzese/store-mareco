@@ -1,0 +1,55 @@
+{
+  "visible": true,
+  "name": "Camiseta oversize con nombre y número",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 32900,
+  "photo": "assets/img/lifestyle/camiseta-sardelli.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "Tu apellido y tu número en la espalda, estilo camiseta. Ideal para cumpleaños, egresados o simplemente para vos.",
+  "details": [
+    "Remera oversize",
+    "Tipografía estilo deportivo",
+    "Podés sumar escudo o logo"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Blanco",
+    "Negro"
+  ],
+  "customFields": [
+    {
+      "id": "nombre",
+      "label": "Nombre (espalda)",
+      "placeholder": "Ej: SARDELLI",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 14
+    },
+    {
+      "id": "numero",
+      "label": "Número",
+      "placeholder": "Ej: 96",
+      "multiline": false,
+      "numeric": true,
+      "maxLength": 2
+    },
+    {
+      "id": "estampa",
+      "label": "Color de la estampa",
+      "placeholder": "Ej: negro, violeta…",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 24
+    }
+  ],
+  "order": 70
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Personalizados",
+  "text": "Escribí un nombre y un número y mirá cómo queda. Después elegís el talle y nosotros lo estampamos.",
+  "steps": [
+    {
+      "title": "Elegís",
+      "text": "Prenda, talle y color."
+    },
+    {
+      "title": "Nos mandás tu idea",
+      "text": "Una foto, una frase o un boceto por WhatsApp."
+    },
+    {
+      "title": "Aprobás la prueba",
+      "text": "Ves cómo queda antes de que lo produzcamos."
+    },
+    {
+      "title": "Lo recibís",
+      "text": "Retirás en {lugar} o te lo enviamos."
+    }
+  ],
+  "usesTitle": "Qué podemos personalizar",
+  "uses": [
+    {
+      "label": "Remeras",
+      "product": "content/products/remera-tu-diseno.json",
+      "photo": "assets/img/urbana/remera-orgullo-argentino.webp"
+    },
+    {
+      "label": "Buzos y camperas",
+      "product": "content/products/buzo-personalizado.json",
+      "illustration": "hoodie"
+    },
+    {
+      "label": "Para tu equipo",
+      "product": "content/products/conjunto-equipo.json",
+      "illustration": "jersey"
+    },
+    {
+      "label": "Tote bags",
+      "product": "content/products/tote-personalizada.json",
+      "photo": "assets/img/bolsas/tote-salchicha.webp"
+    },
+    {
+      "label": "Stickers",
+      "product": "content/products/stickers-personalizados.json",
+      "photo": "assets/img/stickers/sticker-mareco.webp"
+    },
+    {
+      "label": "Ropa de cama",
+      "category": "content/categories/sublimacion.json",
+      "type": "Ropa de cama",
+      "illustration": "pillow"
+    },
+    {
+      "label": "Delantales",
+      "product": "content/products/delantal-parrillero.json",
+      "photo": "assets/img/lifestyle/delantal-cliente.webp"
+    },
+    {
+      "label": "Planchas DTF",
+      "product": "content/products/dtf-textil.json",
+      "photo": "assets/img/personalizados/dtf-aplicacion.webp"
+    }
+  ],
+  "form": {
+    "title": "Contanos qué necesitás",
+    "text": "Completá el formulario y te respondemos por WhatsApp con precio, tiempos y una prueba de diseño.",
+    "note": "Producción estimada: {produccion} desde que aprobás el diseño. Hacemos pedidos por unidad y por mayor.",
+    "options": [
+      "Remeras",
+      "Buzos",
+      "Camperas",
+      "Ropa deportiva / equipos",
+      "Tote bags / bolsas",
+      "Stickers / UV / escolares",
+      "Ropa de cama",
+      "Delantales",
+      "DTF textil",
+      "Pack cumpleaños",
+      "Otro"
+    ]
+  }
+}

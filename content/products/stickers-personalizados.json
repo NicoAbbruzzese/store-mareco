@@ -1,0 +1,41 @@
+{
+  "visible": true,
+  "name": "Stickers personalizados",
+  "category": "content/categories/stickers.json",
+  "type": "Personalizados",
+  "price": 1000,
+  "photo": "assets/img/stickers/sticker-mareco.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "Stickers con tu logo, tu foto o tu diseño. Ideales para emprendimientos, regalos, notebooks y termos.",
+  "details": [
+    "1 a 20 u.: $1.000 c/u",
+    "+20 u.: $800 c/u",
+    "+40 u.: $650 c/u"
+  ],
+  "tiers": [
+    {
+      "min": 1,
+      "price": 1000
+    },
+    {
+      "min": 21,
+      "price": 800
+    },
+    {
+      "min": 41,
+      "price": 650
+    }
+  ],
+  "unit": "c/u",
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 150
+}

@@ -1,0 +1,8 @@
+{
+  "showInMenu": true,
+  "label": "DTF UV",
+  "line": "Planchas, stickers y personalizados",
+  "blurb": "Stickers con relieve que se pegan sobre vidrio, metal, plástico y madera. Para termos, botellas, útiles y más.",
+  "photo": "assets/img/stickers/sticker-uv.webp",
+  "order": 20
+}

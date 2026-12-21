@@ -1,0 +1,38 @@
+{
+  "visible": true,
+  "name": "Etiquetas escolares UV",
+  "category": "content/categories/dtf-uv.json",
+  "alsoIn": [
+    "content/categories/stickers.json"
+  ],
+  "type": "Escolares",
+  "price": 16900,
+  "photo": "assets/img/stickers/escolares-uv.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "Stickers UV para útiles: lápices, cartucheras, botellas y táperes. Con nombre, foto o temática.",
+  "details": [
+    "Resistentes al agua",
+    "Varios tamaños en la plancha",
+    "Ideal comienzo de clases"
+  ],
+  "customFields": [
+    {
+      "id": "nombre",
+      "label": "Nombre y apellido",
+      "placeholder": "Ej: Eliseo Pared",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 30
+    },
+    {
+      "id": "diseno",
+      "label": "Temática / foto",
+      "placeholder": "Ej: con la foto de mi perro",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 60
+    }
+  ],
+  "order": 180
+}

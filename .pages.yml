@@ -1,0 +1,516 @@
+# Panel de administración (Pages CMS) · Admin panel definition
+# Docs: https://pagescms.org/docs/configuration/
+# Importante: al guardar, el panel borra las claves que no estén descriptas acá.
+media:
+  - name: fotos
+    label: Fotos
+    icon: Image01
+    input: assets/img
+    output: assets/img
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+settings:
+  config: false
+  commit:
+    templates:
+      create: 'content: add {filename}'
+      update: 'content: update {filename}'
+      delete: 'content: remove {filename}'
+
+components:
+  photo:
+    type: image
+    options: { media: fotos }
+  shortTitle:
+    type: string
+    label: Título
+    required: true
+    options: { maxlength: 60 }
+  paragraph:
+    type: text
+    label: Texto
+    options: { maxlength: 400 }
+  sizes:
+    type: select
+    label: Talles
+    description: Tocá todos los que hacés. Dejalo vacío si no lleva talle.
+    options:
+      multiple: true
+      values: ['2', '4', '6', '8', '10', '12', '14', '16', XS, S, M, L, XL, XXL, XXXL, Único]
+  colors:
+    type: select
+    label: Colores
+    description: Dejalo vacío si no se elige color.
+    options:
+      multiple: true
+      values: [Blanco, Negro, Gris, Azul, Celeste, Rojo, Bordó, Rosa, Fucsia, Violeta, Lila, Verde, Verde militar, Amarillo, Naranja, Marrón, Chocolate, Beige, Crudo, Natural, A elección]
+  colorPhotos:
+    type: object
+    label: Foto de cada color
+    description: Opcional. Al elegir ese color, la web muestra esta foto.
+    list: { collapsible: { collapsed: true, summary: '{color}' } }
+    fields:
+      - { name: color, label: Color, type: select, required: true, options: { values: [Blanco, Negro, Gris, Azul, Celeste, Rojo, Bordó, Rosa, Fucsia, Violeta, Lila, Verde, Verde militar, Amarillo, Naranja, Marrón, Chocolate, Beige, Crudo, Natural, A elección] } }
+      - { name: photo, label: Foto, component: photo, required: true }
+  customFields:
+    type: object
+    label: Datos que completa el cliente
+    description: Las preguntas de personalización, por ejemplo el nombre o la temática.
+    list: { collapsible: { collapsed: true, summary: '{label}' } }
+    fields:
+      - { name: id, type: string, hidden: true }
+      - { name: label, label: Pregunta, type: string, required: true, options: { maxlength: 60 } }
+      - { name: placeholder, label: Ejemplo que ve el cliente, type: string }
+      - { name: multiline, label: Respuesta larga, type: boolean }
+      - { name: numeric, label: Solo números, type: boolean }
+      - { name: maxLength, label: Máximo de letras, type: number, options: { min: 1, max: 200 } }
+  details:
+    type: string
+    label: Detalles
+    description: Una característica por renglón. Aparecen como lista en la ficha.
+    list: true
+  order:
+    type: number
+    label: Posición
+    description: El número más chico aparece primero. Vacío = al principio.
+  illustration:
+    type: select
+    label: Dibujo (si no hay foto)
+    options:
+      values:
+        - { value: hoodie, label: Buzo }
+        - { value: jacket, label: Campera }
+        - { value: jersey, label: Conjunto deportivo }
+        - { value: pillow, label: Funda de almohada }
+        - { value: bed, label: Sábanas }
+        - { value: cushion, label: Almohadón }
+        - { value: tattoo, label: Tatuajes }
+        - { value: sheet, label: Plancha de diseños }
+        - { value: bolso, label: Bolso }
+        - { value: tarjeta, label: Tarjeta }
+        - { value: etiqueta, label: Etiqueta }
+  productRef:
+    type: reference
+    options: { collection: products, value: '{path}', label: '{fields.name}', search: name }
+  categoryRef:
+    type: reference
+    options: { collection: categories, value: '{path}', label: '{fields.label}', search: label }
+  steps:
+    type: object
+    label: Pasos
+    list: { min: 1, max: 5, collapsible: { collapsed: true, summary: '{index}. {title}' } }
+    fields:
+      - { name: title, component: shortTitle }
+      - { name: text, component: paragraph }
+  work:
+    type: object
+    label: Trabajo
+    fields:
+      - { name: photo, label: Foto, component: photo, required: true }
+      - { name: caption, label: Epígrafe, type: string, options: { maxlength: 80 } }
+      - { name: alt, label: Qué se ve en la foto, type: string, description: Lo leen Google y las personas que no pueden ver la imagen. }
+
+content:
+  - name: shop
+    label: Tienda
+    type: group
+    items:
+      - name: products
+        label: Productos
+        icon: TShirt
+        type: collection
+        path: content/products
+        format: json
+        filename: '{primary}.json'
+        create: { label: Nuevo producto }
+        operations: { rename: false }
+        view:
+          fields: [photo, name, price, stock, visible]
+          primary: name
+          sort: [name, price, order]
+          search: [name, type]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: visible, label: Mostrar en la tienda, type: boolean, default: true }
+          - { name: name, label: Nombre, type: string, required: true, options: { maxlength: 80 } }
+          - { name: category, label: Categoría, component: categoryRef, required: true }
+          - { name: type, label: Tipo, type: string, description: 'Agrupa dentro de la categoría. Repetilo igual en los parecidos: **Remeras**, **Tote bags**, **Planchas**.' }
+          - { name: price, label: Precio, type: number, description: 'En pesos y sin puntos: 26900. Vacío = **A cotizar** por WhatsApp.', options: { min: 0 } }
+          - { name: previousPrice, label: Precio anterior (oferta), type: number, description: Si lo completás aparece tachado al lado del precio., options: { min: 0 } }
+          - { name: photo, label: Foto principal, component: photo, description: 'Sin fondo (PNG) o foto completa: la web se adapta sola.' }
+          - { name: photoHover, label: Segunda foto, component: photo }
+          - { name: description, label: Descripción, type: text, options: { maxlength: 600 } }
+          - { name: details, component: details }
+          - { name: sizes, component: sizes }
+          - { name: colors, component: colors }
+          - { name: stock, label: Stock, type: number, description: 'Vacío = se hace a pedido. **0 = Agotado**. Con 1, 2 o 3 aparece "Quedan 3".', options: { min: 0 } }
+          - { name: featured, label: Mostrar entre los primeros, type: boolean, default: false }
+          - { name: isNew, label: Etiqueta "Nuevo", type: boolean, default: true }
+          - name: variants
+            label: Formatos con distinto precio
+            description: 'Por ejemplo Pack x10 y Pack x20. Reemplazan al precio de arriba.'
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{label}: ${price}' } }
+            fields:
+              - { name: label, label: Formato, type: string, required: true }
+              - { name: price, label: Precio, type: number, required: true, options: { min: 1 } }
+          - name: tiers
+            label: Precio por cantidad
+            description: 'El precio de cada uno según cuántos lleva. Reemplaza al precio de arriba.'
+            type: object
+            list: { collapsible: { collapsed: true, summary: 'Desde {min}: ${price}' } }
+            fields:
+              - { name: min, label: Desde cuántas unidades, type: number, required: true, options: { min: 1 } }
+              - { name: price, label: Precio de cada una, type: number, required: true, options: { min: 1 } }
+          - { name: minQty, label: Compra mínima, type: number, options: { min: 1 } }
+          - { name: unit, label: Aclaración del precio, type: string, description: 'Por ejemplo: c/u' }
+          - { name: customFields, component: customFields }
+          - { name: colorPhotos, component: colorPhotos }
+          - { name: alsoIn, label: Mostrar también en, type: reference, options: { collection: categories, value: '{path}', label: '{fields.label}', search: label, multiple: true } }
+          - { name: illustration, component: illustration }
+          - name: photoBackground
+            label: Fondo de la foto
+            description: Solo si el fondo automático no te gusta.
+            type: select
+            options:
+              values:
+                - { value: auto, label: Automático }
+                - { value: photo, label: La foto llena el cuadro }
+                - { value: light, label: Fondo claro }
+                - { value: dark, label: Fondo oscuro }
+          - { name: order, component: order }
+
+      - name: kits
+        label: Kits y combos
+        icon: PackageOpen
+        type: collection
+        path: content/kits
+        format: json
+        filename: '{primary}.json'
+        create: { label: Nuevo kit }
+        operations: { rename: false }
+        view:
+          fields: [name, visible]
+          primary: name
+          sort: [name, order]
+          search: [name]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: visible, label: Mostrar en la tienda, type: boolean, default: true }
+          - { name: name, label: Nombre, type: string, required: true, options: { maxlength: 80 } }
+          - name: parts
+            label: Qué productos trae
+            type: object
+            required: true
+            list: { min: 1 }
+            fields:
+              - { name: product, label: Producto, component: productRef, required: true }
+              - { name: quantity, label: Cantidad, type: number, default: 1, options: { min: 1 } }
+          - { name: price, label: Precio del kit, type: number, description: 'Vacío = se suma solo, con el descuento de **Promos y números**.', options: { min: 0 } }
+          - { name: photos, label: Fotos (hasta 2), type: image, options: { media: fotos, multiple: { max: 2 } } }
+          - { name: description, label: Descripción, type: text, options: { maxlength: 600 } }
+          - { name: details, component: details }
+          - { name: sizes, component: sizes }
+          - { name: colors, component: colors }
+          - { name: customFields, component: customFields }
+          - { name: order, component: order }
+
+      - name: categories
+        label: Categorías
+        icon: GridView
+        type: collection
+        path: content/categories
+        format: json
+        filename: '{primary}.json'
+        create: { label: Nueva categoría }
+        operations: { rename: false, delete: false }
+        view:
+          fields: [photo, label, line, showInMenu]
+          primary: label
+          sort: [order, label]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: showInMenu, label: Mostrar en el menú, type: boolean, default: true, description: '"Promos y combos" tiene su propia página y no aparece acá aunque lo actives.' }
+          - { name: label, label: Nombre, type: string, required: true, options: { maxlength: 30 } }
+          - { name: line, label: Frase corta, type: string, options: { maxlength: 60 } }
+          - { name: blurb, label: Descripción, type: text, options: { maxlength: 300 } }
+          - { name: photo, label: Foto, component: photo }
+          - { name: order, component: order }
+
+  - name: business-group
+    label: Negocio
+    type: group
+    items:
+      - name: promos
+        label: Promos y números
+        icon: DiscountTag01
+        type: file
+        path: content/settings/promos.json
+        operations: { delete: false }
+        fields:
+          - name: announcements
+            label: Mensajes de la barra de arriba
+            description: 'Se muestran de a uno. `{cuotas}` y `{descuento}` se reemplazan solos por los números de abajo.'
+            type: string
+            list: { max: 8 }
+          - { name: installments, label: Cuotas sin interés, type: number, required: true, description: 1 = no ofrecer cuotas., options: { min: 1, max: 24 } }
+          - { name: transferDiscount, label: Descuento por transferencia o efectivo (%), type: number, description: 'Solo el número: 15. Con 0 no hay descuento.', options: { min: 0, max: 90 } }
+          - { name: freeShippingFrom, label: Envío gratis desde ($), type: number, description: Vacío = sin envío gratis., options: { min: 0 } }
+          - { name: kitDiscount, label: Descuento de los kits (%), type: number, options: { min: 0, max: 90 } }
+          - { name: productionTime, label: Tiempo de producción, type: string, required: true, description: 'Por ejemplo: 3 a 7 días hábiles' }
+
+      - name: business
+        label: Contacto y horarios
+        icon: Store01
+        type: file
+        path: content/settings/business.json
+        operations: { delete: false }
+        fields:
+          - { name: name, label: Nombre del negocio, type: string, required: true }
+          - { name: owner, label: Tu nombre, type: string, required: true }
+          - { name: whatsapp, label: WhatsApp donde llegan los pedidos, type: string, required: true, description: 'Con 549 adelante, sin espacios: 5491127859676', pattern: { regex: '^549[0-9]{10}$', message: 'Tiene que empezar con 549 y tener 13 números en total.' } }
+          - { name: whatsappDisplay, label: WhatsApp como se lee en la web, type: string, required: true }
+          - { name: email, label: Email, type: string, required: true, pattern: { regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$', message: Revisá el email. } }
+          - { name: instagram, label: Usuario de Instagram, type: string, required: true, description: 'Sin @: store.mareco' }
+          - { name: place, label: Localidad, type: string, required: true }
+          - { name: region, label: Provincia, type: string }
+          - { name: hours, label: Horarios, type: string }
+          - { name: mapQuery, label: Dirección para el mapa, type: string }
+          - { name: catalogUrl, label: Link al catálogo, type: string, pattern: { regex: '^https://.+$', message: 'Tiene que empezar con https://' } }
+
+      - name: payments
+        label: Pagos
+        icon: CreditCard
+        type: file
+        path: content/settings/payments.json
+        operations: { delete: false }
+        fields:
+          - name: bank
+            label: Datos para transferencias
+            description: 'Lo que cargues queda **a la vista de cualquiera**. Vacío = se pasan por WhatsApp.'
+            type: object
+            fields:
+              - { name: alias, label: Alias, type: string }
+              - { name: cbu, label: CBU o CVU, type: string, pattern: { regex: '^[0-9]{22}$', message: Son 22 números. } }
+              - { name: titular, label: Titular, type: string }
+              - { name: banco, label: Banco, type: string }
+              - { name: cuit, label: CUIT, type: string }
+          - { name: mercadoPagoLink, label: Link de Mercado Pago, type: string, pattern: { regex: '^https://.+$', message: 'Tiene que empezar con https://' } }
+          - { name: paypalLink, label: Link de PayPal, type: string, pattern: { regex: '^https://.+$', message: 'Tiene que empezar con https://' } }
+          - name: methods
+            label: Medios de pago
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: id, type: string, hidden: true }
+              - { name: enabled, label: Activo, type: boolean, default: true }
+              - { name: label, label: Nombre, type: string, required: true }
+              - { name: desc, label: Explicación, type: text }
+              - { name: group, label: Grupo, type: string, required: true, description: Los que tienen el mismo grupo aparecen juntos. }
+              - { name: transferDiscount, label: Tiene el descuento, type: boolean }
+              - { name: installments, label: Ofrece cuotas, type: boolean }
+              - { name: pickupOnly, label: Solo si retira en persona, type: boolean }
+              - name: badges
+                label: Logos
+                type: select
+                options:
+                  multiple: true
+                  values: [transfer, cash, mp, visa, visadebito, master, maestro, amex, naranja, cabal, diners, nativa, shopping, cencosud, argencard, modo, cuentadni, uala, rapipago, pagofacil, paypal]
+
+      - name: shipping
+        label: Envíos
+        icon: DeliveryTruck01
+        type: file
+        path: content/settings/shipping.json
+        operations: { delete: false }
+        fields:
+          - name: options
+            label: Formas de entrega
+            type: object
+            list: { min: 1, collapsible: { collapsed: true, summary: '{label}: ${price}' } }
+            fields:
+              - { name: id, type: string, hidden: true }
+              - { name: enabled, label: Activa, type: boolean, default: true }
+              - { name: label, label: Nombre, type: string, required: true }
+              - { name: desc, label: Explicación, type: string }
+              - { name: price, label: Costo, type: number, required: true, description: 0 = gratis., options: { min: 0 } }
+              - { name: needsAddress, label: Pedir la dirección, type: boolean, default: true }
+              - { name: motoZoneOnly, label: Solo dentro de la zona de moto, type: boolean, default: false }
+              - name: icon
+                label: Ícono
+                type: select
+                options:
+                  values:
+                    - { value: pin, label: Lugar }
+                    - { value: moto, label: Moto }
+                    - { value: truck, label: Camión }
+          - name: motoZone
+            label: Zona de moto (códigos postales)
+            type: object
+            fields:
+              - { name: from, label: Desde, type: number }
+              - { name: to, label: Hasta, type: number }
+
+      - name: branding
+        label: Logo y Google
+        icon: PaintBoard
+        type: file
+        path: content/settings/branding.json
+        operations: { delete: false }
+        fields:
+          - { name: logo, label: Logo, type: image, description: 'Vacío = el logo actual, con su animación. Si subís otro, que sea PNG **sin fondo y de color claro**: va sobre negro.', options: { media: fotos, extensions: [png, webp] } }
+          - { name: favicon, label: Ícono de la pestaña, type: image, description: Cuadrado. Vacío = el actual., options: { media: fotos, extensions: [png, webp] } }
+          - { name: siteTitle, label: Título en Google, type: string, required: true, options: { maxlength: 60 } }
+          - { name: siteDescription, label: Descripción en Google, type: text, options: { maxlength: 170 } }
+          - { name: shareImage, label: Imagen al compartir el link, component: photo, description: Apaisada. }
+          - { name: shareText, label: Texto al compartir el link, type: text, options: { maxlength: 170 } }
+
+  - name: pages-group
+    label: Textos y fotos
+    type: group
+    items:
+      - name: home
+        label: Inicio
+        icon: Home01
+        type: file
+        path: content/pages/home.json
+        operations: { delete: false }
+        fields:
+          - name: hero
+            label: Portada
+            type: object
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: text, component: paragraph }
+              - { name: photo, label: Foto, component: photo, description: Vertical. La web la muestra en blanco y negro. }
+              - { name: photoAlt, label: Qué se ve en la foto, type: string }
+              - { name: product, label: Producto de la foto, component: productRef }
+              - { name: productLabel, label: Texto junto a la foto, type: string, options: { maxlength: 40 } }
+          - { name: featuredTitle, label: Título de los destacados, component: shortTitle }
+          - name: featured
+            label: Pestañas de destacados
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: '{title}' } }
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: products, label: Productos, type: reference, description: 'Lo ideal son 5: el primero sale más grande.', options: { collection: products, value: '{path}', label: '{fields.name}', search: name, multiple: true, max: 9 } }
+              - { name: linkText, label: Texto del link, type: string }
+              - name: linkTo
+                label: A dónde lleva
+                type: select
+                options:
+                  values:
+                    - { value: '#/productos', label: Toda la tienda }
+                    - { value: '#/productos?orden=nuevos', label: Novedades }
+                    - { value: '#/promos', label: Promos y combos }
+                    - { value: '#/personalizados', label: Personalizados }
+          - name: promos
+            label: Bloque de promociones
+            type: object
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: text, component: paragraph }
+          - name: trust
+            label: Bloque de confianza
+            type: object
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: text, component: paragraph }
+          - { name: works, label: Fotos de trabajos, component: work, description: Lo ideal son 4., list: { max: 8, collapsible: { collapsed: true, summary: '{caption}' } } }
+          - { name: wideWork, label: Foto apaisada, component: work }
+          - name: reviews
+            label: Opiniones de clientes
+            description: Solo opiniones reales.
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{by}' } }
+            fields:
+              - { name: text, label: Opinión, type: text, required: true, options: { maxlength: 240 } }
+              - { name: by, label: Quién la dijo, type: string }
+              - { name: via, label: Por dónde, type: string, description: 'Por ejemplo: vía Instagram' }
+          - { name: about, label: Quién sos, type: text, description: 'Un párrafo por renglón. `{duenia}` y `{lugar}` salen de **Contacto y horarios**.', list: { max: 4 } }
+
+      - name: custom-page
+        label: Personalizados
+        icon: PaintBrush01
+        type: file
+        path: content/pages/personalizados.json
+        operations: { delete: false }
+        fields:
+          - { name: title, component: shortTitle }
+          - { name: text, component: paragraph }
+          - { name: steps, component: steps }
+          - { name: usesTitle, label: Título de las opciones, component: shortTitle }
+          - name: uses
+            label: Qué se puede personalizar
+            type: object
+            list: { max: 12, collapsible: { collapsed: true, summary: '{label}' } }
+            fields:
+              - { name: label, label: Nombre, type: string, required: true }
+              - { name: product, label: Lleva a este producto, component: productRef }
+              - { name: category, label: O a esta categoría, component: categoryRef }
+              - { name: type, label: Tipo dentro de la categoría, type: string }
+              - { name: photo, label: Foto, component: photo }
+              - { name: illustration, component: illustration }
+          - name: form
+            label: Formulario de consulta
+            type: object
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: text, component: paragraph }
+              - { name: note, label: Aclaración, type: text, description: '`{produccion}` es el tiempo de producción.' }
+              - { name: options, label: Productos para elegir, type: string, list: true }
+
+      - name: how-to
+        label: Cómo comprar y preguntas
+        icon: HelpCircle
+        type: file
+        path: content/pages/como-comprar.json
+        operations: { delete: false }
+        fields:
+          - { name: title, component: shortTitle }
+          - { name: text, component: paragraph }
+          - { name: steps, component: steps }
+          - { name: payTitle, label: Título de medios de pago, component: shortTitle }
+          - { name: payText, label: Texto de medios de pago, component: paragraph }
+          - { name: faqTitle, label: Título de las preguntas, component: shortTitle }
+          - { name: faqText, label: Texto de las preguntas, component: paragraph }
+          - name: faqs
+            label: Preguntas frecuentes
+            description: 'Se reemplazan solos: `{cuotas}`, `{descuento}`, `{envio_gratis}`, `{produccion}` y `{lugar}`.'
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{question}' } }
+            fields:
+              - { name: question, label: Pregunta, type: string, required: true }
+              - { name: answer, label: Respuesta, type: text, required: true }
+
+      - name: other-pages
+        label: Otros textos
+        icon: File01
+        type: file
+        path: content/pages/otras.json
+        operations: { delete: false }
+        fields:
+          - name: shop
+            label: Tienda
+            type: object
+            fields:
+              - { name: text, component: paragraph }
+              - { name: searchChips, label: Búsquedas sugeridas, type: string, list: { max: 8 } }
+              - { name: nudge, label: Pregunta al final, type: string }
+          - name: promos
+            label: Página de promos
+            type: object
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: text, component: paragraph }
+              - { name: qtyTitle, label: Título de precios por cantidad, component: shortTitle }
+              - { name: qtyText, label: Texto de precios por cantidad, component: paragraph }
+          - name: contact
+            label: Página de contacto
+            type: object
+            fields:
+              - { name: title, component: shortTitle }
+              - { name: text, component: paragraph }
+          - { name: returns, label: Cambios y devoluciones, type: text, description: Un punto por renglón. El link al Botón de arrepentimiento se agrega solo porque es obligatorio por ley., list: true }

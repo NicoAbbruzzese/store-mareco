@@ -1,0 +1,36 @@
+{
+  "visible": true,
+  "name": "Almohadón con tu foto",
+  "category": "content/categories/sublimacion.json",
+  "type": "Ropa de cama",
+  "price": 18900,
+  "illustration": "cushion",
+  "featured": false,
+  "isNew": false,
+  "description": "Almohadón decorativo con la foto que quieras: tu mascota, tu familia, tu ídolo.",
+  "details": [
+    "Incluye relleno",
+    "Funda con cierre",
+    "Ideal para regalar"
+  ],
+  "variants": [
+    {
+      "label": "40 × 40 cm",
+      "price": 18900
+    },
+    {
+      "label": "50 × 50 cm",
+      "price": 22900
+    }
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 310
+}

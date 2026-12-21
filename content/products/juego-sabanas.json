@@ -1,0 +1,45 @@
+{
+  "visible": true,
+  "name": "Juego de sábanas estampado",
+  "category": "content/categories/sublimacion.json",
+  "type": "Ropa de cama",
+  "price": 59900,
+  "illustration": "bed",
+  "featured": false,
+  "isNew": false,
+  "description": "Juego de sábanas con estampa personalizada: temática infantil, de tu club o minimalista.",
+  "details": [
+    "Incluye sábana ajustable, sábana y fundas",
+    "Estampa a elección",
+    "Consultá diseños"
+  ],
+  "colors": [
+    "Blanco",
+    "Gris",
+    "Chocolate"
+  ],
+  "variants": [
+    {
+      "label": "1 ½ plaza",
+      "price": 59900
+    },
+    {
+      "label": "2 plazas",
+      "price": 69900
+    },
+    {
+      "label": "Queen",
+      "price": 79900
+    }
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 300
+}

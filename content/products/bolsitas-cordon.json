@@ -1,0 +1,37 @@
+{
+  "visible": true,
+  "name": "Bolsitas de lienzo con cordón",
+  "category": "content/categories/costura.json",
+  "type": "Accesorios",
+  "price": 7900,
+  "photo": "assets/img/bolsas/bolsitas-gatitos.webp",
+  "featured": false,
+  "isNew": false,
+  "description": "Bolsitas con cordón para packaging, souvenirs o para guardar tus cosas. Con tu diseño.",
+  "details": [
+    "Lienzo con cordón natural",
+    "Ideal souvenirs y packaging",
+    "Precio por cantidad"
+  ],
+  "tiers": [
+    {
+      "min": 1,
+      "price": 7900
+    },
+    {
+      "min": 10,
+      "price": 6500
+    }
+  ],
+  "unit": "c/u",
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 250
+}

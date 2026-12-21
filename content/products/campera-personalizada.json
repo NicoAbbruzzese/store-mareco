@@ -1,0 +1,39 @@
+{
+  "visible": true,
+  "name": "Campera personalizada",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Buzos y camperas",
+  "price": 62900,
+  "illustration": "jacket",
+  "featured": false,
+  "isNew": false,
+  "description": "Campera con cierre y tu diseño en la espalda. Para grupos, egresados, empresas o para vos.",
+  "details": [
+    "Frisa con cierre",
+    "Estampa espalda + pecho",
+    "Precio especial por cantidad"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Negro",
+    "Gris",
+    "Marrón"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 130
+}

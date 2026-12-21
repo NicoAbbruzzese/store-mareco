@@ -1,0 +1,40 @@
+{
+  "visible": true,
+  "name": "Buzo deportivo con escudo",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Buzos y camperas",
+  "price": 49900,
+  "illustration": "hoodie",
+  "featured": false,
+  "isNew": false,
+  "description": "Buzo canguro con el escudo de tu club, equipo o promoción. Frente y espalda.",
+  "details": [
+    "Frisa invierno",
+    "Estampa frente + espalda",
+    "Ideal egresados"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Negro",
+    "Gris",
+    "Azul",
+    "Bordó"
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Contanos tu diseño o idea",
+      "placeholder": "Ej: mi perro en la espalda, frase \"…\", tipografía, colores. Después nos mandás la imagen por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 100
+}

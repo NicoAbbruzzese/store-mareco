@@ -1,0 +1,36 @@
+{
+  "visible": true,
+  "name": "DTF textil listo para planchar",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Planchas",
+  "price": 15000,
+  "photo": "assets/img/personalizados/dtf-aplicacion.webp",
+  "featured": true,
+  "isNew": false,
+  "description": "Impresión DTF textil para que estampes vos con plancha o prensa. Armamos la hoja con todos tus diseños.",
+  "details": [
+    "Precio real del catálogo Mareco",
+    "Hoja A4 $15.000 · Plancha 58 × 100 cm $45.000",
+    "Te pasamos instrucciones de planchado"
+  ],
+  "variants": [
+    {
+      "label": "Hoja A4",
+      "price": 15000
+    },
+    {
+      "label": "Plancha 58 cm × 1 m",
+      "price": 45000
+    }
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Detalle del pedido",
+      "placeholder": "Contanos cuántos diseños entran en la hoja/plancha. Los archivos los mandás por WhatsApp o mail.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 140
+}

@@ -1,0 +1,95 @@
+{
+  "hero": {
+    "title": "Tu idea, hecha prenda",
+    "text": "Estampamos y cosemos remeras, tote bags, stickers y todo lo que quieras hacer tuyo.",
+    "photo": "assets/img/hero/tote-mural.webp",
+    "photoAlt": "Clienta con anteojos de sol y una tote bag de lienzo con la foto de su perro",
+    "product": "content/products/tote-mascota.json",
+    "productLabel": "Tote con tu mascota"
+  },
+  "featuredTitle": "Productos destacados",
+  "featured": [
+    {
+      "title": "Los más elegidos",
+      "products": [
+        "content/products/tote-personalizada.json",
+        "content/products/remera-malas-vibras.json",
+        "content/products/camiseta-nombre-numero.json",
+        "content/products/remera-mariposa-azul.json",
+        "content/products/delantal-parrillero.json"
+      ],
+      "linkText": "Ver toda la tienda",
+      "linkTo": "#/productos"
+    },
+    {
+      "title": "Novedades",
+      "products": [
+        "content/products/remera-sol-flores.json",
+        "content/products/stickers-uv.json",
+        "content/products/remera-mariposa-argentina.json",
+        "content/products/etiquetas-escolares-textil.json",
+        "content/products/funda-almohada.json"
+      ],
+      "linkText": "Ver todas las novedades",
+      "linkTo": "#/productos?orden=nuevos"
+    },
+    {
+      "title": "Por cantidad",
+      "products": [
+        "content/products/bolsa-lienzo-mayor.json",
+        "content/products/stickers-personalizados.json",
+        "content/products/pack-cumpleanos.json",
+        "content/products/bolsitas-cordon.json",
+        "content/products/bolsa-friselina.json"
+      ],
+      "linkText": "Ver promos y combos",
+      "linkTo": "#/promos"
+    }
+  ],
+  "promos": {
+    "title": "Promociones y combos",
+    "text": "Kits armados para regalar, para el cole o para tu cumple."
+  },
+  "trust": {
+    "title": "Confianza Mareco",
+    "text": "Trabajos reales que salieron del taller."
+  },
+  "works": [
+    {
+      "photo": "assets/img/lifestyle/delantal-cliente.webp",
+      "alt": "Cliente con su delantal parrillero personalizado",
+      "caption": "Delantal para el asador"
+    },
+    {
+      "photo": "assets/img/lifestyle/camiseta-sardelli.webp",
+      "alt": "Camiseta blanca con nombre y número en la espalda",
+      "caption": "Camiseta con nombre y número"
+    },
+    {
+      "photo": "assets/img/accesorios/polaroid.webp",
+      "alt": "Foto estilo Polaroid impresa en el taller",
+      "caption": "Fotos estilo Polaroid"
+    },
+    {
+      "photo": "assets/img/lifestyle/remera-stickers-cliente.webp",
+      "alt": "Remera negra estampada con varios diseños",
+      "caption": "Remera con varias estampas"
+    }
+  ],
+  "wideWork": {
+    "photo": "assets/img/bolsas/bolsitas-gatitos.webp",
+    "alt": "Musculosa y bolsitas de lienzo con el mismo diseño",
+    "caption": "Musculosa y bolsitas para una guardería felina"
+  },
+  "reviews": [
+    {
+      "text": "El mejor delantal lo tengo yo, gracias a vos. Tremendo trabajo.",
+      "by": "Cliente de Mareco",
+      "via": "vía Instagram"
+    }
+  ],
+  "about": [
+    "Soy {duenia}, creadora de este hermoso emprendimiento.",
+    "En Mareco estampamos y cosemos cada pedido en {lugar}, por unidad o por mayor, y siempre con tu diseño."
+  ]
+}

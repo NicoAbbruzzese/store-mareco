@@ -1,0 +1,58 @@
+{
+  "options": [
+    {
+      "id": "retiro",
+      "enabled": true,
+      "label": "Retiro en {lugar}",
+      "desc": "Sin cargo · coordinamos día y horario por WhatsApp",
+      "price": 0,
+      "needsAddress": false,
+      "motoZoneOnly": false,
+      "icon": "pin"
+    },
+    {
+      "id": "moto",
+      "enabled": true,
+      "label": "Moto mensajería · Zona Norte GBA",
+      "desc": "Entrega en 24/48 h hábiles una vez listo tu pedido",
+      "price": 5500,
+      "needsAddress": true,
+      "motoZoneOnly": true,
+      "icon": "moto"
+    },
+    {
+      "id": "correo-sucursal",
+      "enabled": true,
+      "label": "Correo Argentino · a sucursal",
+      "desc": "3 a 6 días hábiles a todo el país",
+      "price": 8500,
+      "needsAddress": true,
+      "motoZoneOnly": false,
+      "icon": "truck"
+    },
+    {
+      "id": "correo-domicilio",
+      "enabled": true,
+      "label": "Correo Argentino · a domicilio",
+      "desc": "3 a 6 días hábiles a todo el país",
+      "price": 10900,
+      "needsAddress": true,
+      "motoZoneOnly": false,
+      "icon": "truck"
+    },
+    {
+      "id": "andreani",
+      "enabled": true,
+      "label": "Andreani · a domicilio",
+      "desc": "2 a 5 días hábiles a todo el país",
+      "price": 11900,
+      "needsAddress": true,
+      "motoZoneOnly": false,
+      "icon": "truck"
+    }
+  ],
+  "motoZone": {
+    "from": 1600,
+    "to": 1670
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "visible": true,
+  "name": "Remera \"Sol y flores\"",
+  "category": "content/categories/dtf-textil.json",
+  "type": "Remeras",
+  "price": 27900,
+  "photo": "assets/img/urbana/remera-sol-flores.webp",
+  "photoHover": "assets/img/disenos/sol-flores.webp",
+  "featured": false,
+  "isNew": true,
+  "description": "Sol de mayo rodeado de flores celestes. Un clásico con onda.",
+  "details": [
+    "100% algodón",
+    "Estampa DTF",
+    "Disponible en negro y blanco"
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    "Negro",
+    "Blanco"
+  ],
+  "order": 50
+}

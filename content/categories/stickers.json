@@ -1,0 +1,8 @@
+{
+  "showInMenu": true,
+  "label": "Stickers",
+  "line": "Escolares, comunes y personalizados",
+  "blurb": "Con tu logo, tu foto o tu diseño. Escolares con nombre, planchas de tu club y precio por cantidad.",
+  "photo": "assets/img/stickers/sticker-mareco.webp",
+  "order": 30
+}

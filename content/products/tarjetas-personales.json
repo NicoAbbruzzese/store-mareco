@@ -1,0 +1,16 @@
+{
+  "visible": true,
+  "name": "Tarjetas para tu marca",
+  "category": "content/categories/papeleria.json",
+  "type": "Tarjetas",
+  "illustration": "tarjeta",
+  "featured": false,
+  "isNew": false,
+  "description": "Tarjetas personales, de agradecimiento o de cuidado para acompañar tus pedidos.",
+  "details": [
+    "Con tu logo y tus datos",
+    "Frente o doble faz",
+    "Precio según cantidad"
+  ],
+  "order": 340
+}

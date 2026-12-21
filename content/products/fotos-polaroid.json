@@ -1,0 +1,41 @@
+{
+  "visible": true,
+  "name": "Fotos estilo Polaroid",
+  "category": "content/categories/papeleria.json",
+  "type": "Fotos",
+  "price": 7900,
+  "photo": "assets/img/accesorios/polaroid.webp",
+  "featured": false,
+  "isNew": false,
+  "description": "Tus fotos favoritas impresas en formato Polaroid. Para decorar, regalar o armar un mural.",
+  "details": [
+    "Papel fotográfico",
+    "Borde blanco clásico",
+    "Mandás las fotos por WhatsApp"
+  ],
+  "variants": [
+    {
+      "label": "Pack x10",
+      "price": 7900
+    },
+    {
+      "label": "Pack x20",
+      "price": 13900
+    },
+    {
+      "label": "Pack x30",
+      "price": 18900
+    }
+  ],
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Texto al pie (opcional)",
+      "placeholder": "Ej: Feliz cumple Ma ❤",
+      "multiline": false,
+      "numeric": false,
+      "maxLength": 40
+    }
+  ],
+  "order": 270
+}

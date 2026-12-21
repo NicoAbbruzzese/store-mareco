@@ -1,0 +1,46 @@
+{
+  "visible": true,
+  "name": "Pack cumpleaños: vasos + stickers",
+  "category": "content/categories/combos.json",
+  "alsoIn": [
+    "content/categories/stickers.json"
+  ],
+  "type": "Cumpleaños",
+  "price": 2500,
+  "photo": "assets/img/accesorios/vasos-cumple.webp",
+  "photoBackground": "light",
+  "featured": true,
+  "isNew": false,
+  "description": "Vaso de 350 cc con sticker personalizado de 5 cm. El souvenir que todos se llevan. Mínimo 25 unidades.",
+  "details": [
+    "Incluye vaso 350 cc + sticker 5 cm",
+    "x25 u. $2.500 c/u · x30 u. $2.400 c/u · x35 u. $2.300 c/u",
+    "Nos enviás la foto lista"
+  ],
+  "tiers": [
+    {
+      "min": 25,
+      "price": 2500
+    },
+    {
+      "min": 30,
+      "price": 2400
+    },
+    {
+      "min": 35,
+      "price": 2300
+    }
+  ],
+  "minQty": 25,
+  "unit": "c/u",
+  "customFields": [
+    {
+      "id": "diseno",
+      "label": "Temática y nombre",
+      "placeholder": "Ej: \"Sofi 7 años\", temática Stitch. La foto lista nos la mandás por WhatsApp.",
+      "multiline": true,
+      "numeric": false
+    }
+  ],
+  "order": 260
+}

@@ -1,0 +1,14 @@
+{
+  "announcements": [
+    "Envíos a todo el país",
+    "{cuotas} cuotas sin interés",
+    "{descuento}% OFF pagando por transferencia",
+    "Retiro gratis en {lugar}",
+    "Diseños 100% personalizados"
+  ],
+  "installments": 3,
+  "transferDiscount": 15,
+  "freeShippingFrom": 150000,
+  "kitDiscount": 0,
+  "productionTime": "3 a 7 días hábiles"
+}
